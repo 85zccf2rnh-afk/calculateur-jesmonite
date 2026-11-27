@@ -218,8 +218,20 @@ Calculateur Jesmonite Atelier V5
 ⚙️ Références
 </button>
 
+<button id="navColorants">
+🎨 Colorants
+</button>
+
+<button id="navStocks">
+📦 Stocks
+</button>
+
+<button id="navMouvements">
+🔄 Mouvements
+</button>
+
 <button id="navSauvegarde">
-💾 Sauvegardes
+⚙️ Administration
 </button>
 
 </nav>
@@ -257,12 +269,12 @@ value="4.5">
 <div>
 
 <label>
-Couleur
+Colorant
 </label>
 
-<input
-id="couleur"
-placeholder="Terracotta">
+<select
+id="couleur">
+</select>
 
 </div>
 
@@ -610,7 +622,137 @@ id="btnImportReferences">
 </section>
 
 <!-- ===================================================== -->
-<!-- SAUVEGARDE -->
+<!-- PAGE COLORANTS -->
+<!-- ===================================================== -->
+
+<section
+id="pageColorants"
+class="page">
+
+<div class="card">
+
+<h2>
+Colorants
+</h2>
+
+<input
+id="newColorantName"
+placeholder="Nom du colorant">
+
+<input
+id="newColorantStock"
+type="number"
+placeholder="Stock actuel"
+value="0">
+
+<input
+id="newColorantMini"
+type="number"
+placeholder="Stock mini"
+value="0">
+
+<button
+class="action-btn"
+id="btnAddColorant">
+
+➕ Ajouter
+
+</button>
+
+</div>
+
+<div
+id="colorantsContainer">
+
+</div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- PAGE STOCK -->
+<!-- ===================================================== -->
+
+<section
+id="pageStocks"
+class="page">
+
+<div class="card">
+
+<h2>
+Stocks
+</h2>
+
+<div id="stocksContainer">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- PAGE MOUVEMENT -->
+<!-- ===================================================== -->
+
+<section
+id="pageMouvements"
+class="page">
+
+<div class="card">
+
+<h2>
+Mouvements de stock
+</h2>
+
+<div class="card">
+
+Type :
+
+<select
+id="filtreTypeMouvement">
+
+    <option value="">
+    Tous
+    </option>
+
+    <option value="Production">
+    Production
+    </option>
+
+    <option value="Réception">
+    Réception
+    </option>
+
+    <option value="Ajustement">
+    Ajustement
+    </option>
+
+    <option value="Annulation">
+    Annulation
+    </option>
+
+</select>
+
+&nbsp;&nbsp;
+
+Article :
+
+<input
+id="filtreArticleMouvement"
+placeholder="Liquide, Blanc...">
+
+</div>
+
+<div id="mouvementsContainer">
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ===================================================== -->
+<!-- ADMINISTRATION -->
 <!-- ===================================================== -->
 
 <section
@@ -669,6 +811,22 @@ id="btnResetRefs">
 
 </div>
 
+<div class="card">
+
+    <h2>
+    Gestion du stock
+    </h2>
+
+    <button
+    class="action-btn"
+    onclick="initialiserGestionStock()">
+
+    🚀 Initialiser la gestion de stock
+
+    </button>
+
+</div>
+
 </section>
 
 <script>
@@ -679,6 +837,145 @@ id="btnResetRefs">
 
 const STORAGE_REF = "jesmonite_v4_references";
 const STORAGE_LOTS = "jesmonite_v4_lots";
+
+let colorants =
+
+JSON.parse(
+
+    localStorage.getItem(
+        "jesmonite_colorants"
+    )
+
+) || [
+
+    {
+        nom:"Blanc"
+    },
+
+    {
+        nom:"Terracotta"
+    },
+
+    {
+        nom:"Noir"
+    }
+
+];
+
+function saveColorants(){
+
+    localStorage.setItem(
+
+        "jesmonite_colorants",
+
+        JSON.stringify(
+            colorants
+        )
+
+    );
+
+}
+
+let stocks =
+
+JSON.parse(
+
+    localStorage.getItem(
+        "jesmonite_stocks"
+    )
+
+) || {
+
+    liquide:{
+        stock:0,
+        mini:0
+    },
+
+    poudre:{
+        stock:0,
+        mini:0
+    },
+
+    retardataire:{
+        stock:0,
+        mini:0
+    }
+
+};
+
+let mouvements =
+
+JSON.parse(
+
+    localStorage.getItem(
+        "jesmonite_mouvements"
+    )
+
+) || [];
+
+function saveMouvements(){
+
+    localStorage.setItem(
+
+        "jesmonite_mouvements",
+
+        JSON.stringify(
+            mouvements
+        )
+
+    );
+
+}
+
+function saveStocks(){
+
+    localStorage.setItem(
+
+        "jesmonite_stocks",
+
+        JSON.stringify(
+            stocks
+        )
+
+    );
+
+}
+
+function remplirListeColorants(){
+
+    const select =
+
+    document.getElementById(
+        "couleur"
+    );
+
+    if(!select){
+        return;
+    }
+
+    select.innerHTML = "";
+
+    colorants.forEach(colorant=>{
+
+        const option =
+
+        document.createElement(
+            "option"
+        );
+
+        option.value =
+        colorant.nom;
+
+        option.textContent =
+        colorant.nom;
+
+        select.appendChild(
+            option
+        );
+
+    });
+
+}
 
 let references =
 JSON.parse(
@@ -881,6 +1178,75 @@ document
 }
 );
 
+document
+.getElementById(
+    "navColorants"
+)
+.addEventListener(
+"click",
+()=>{
+
+    showPage(
+        "pageColorants"
+    );
+
+    renderColorants();
+
+}
+);
+
+document
+.getElementById(
+    "navStocks"
+)
+.addEventListener(
+"click",
+()=>{
+
+    showPage(
+        "pageStocks"
+    );
+
+    renderStocks();
+
+}
+);
+
+document
+.getElementById(
+    "navMouvements"
+)
+.addEventListener(
+"click",
+()=>{
+
+    showPage(
+        "pageMouvements"
+    );
+
+    renderMouvements();
+
+}
+);
+
+document
+.getElementById(
+    "filtreTypeMouvement"
+)
+.addEventListener(
+    "change",
+    renderMouvements
+);
+
+document
+.getElementById(
+    "filtreArticleMouvement"
+)
+.addEventListener(
+    "input",
+    renderMouvements
+);
+
 /* =====================================================
    BOUTONS RAPIDES
 ===================================================== */
@@ -922,9 +1288,26 @@ document
     .getElementById("colorantPct")
     .value = 1.6;
 
-    document
-    .getElementById("couleur")
-    .value = "Blanc";
+    const select =
+
+    document.getElementById(
+        "couleur"
+    );
+
+    const blancExiste =
+
+    colorants.some(
+        c => c.nom === "Blanc"
+    );
+
+    if(
+        blancExiste
+    ){
+
+        select.value =
+        "Blanc";
+
+    }
 
     calculer();
 
@@ -1589,7 +1972,144 @@ line
     };
 
     lots.unshift(lot);
+	
+	/* ==========================
+	   CONSOMMATION STOCK
+	========================== */
 
+	stocks.liquide.stock -= lot.liquide;
+
+	stocks.poudre.stock -= lot.poudre;
+
+	stocks.retardataire.stock -= lot.retardataire;
+
+	/* Colorant sélectionné */
+
+	const colorantChoisi =
+
+	document
+	.getElementById(
+		"couleur"
+	)
+	.value;
+
+	if(colorantChoisi){
+
+		const colorant =
+
+		colorants.find(
+			c =>
+			c.nom ===
+			colorantChoisi
+		);
+
+		if(colorant){
+
+			colorant.stock =
+
+			Number(
+				colorant.stock || 0
+			)
+
+			-
+
+			Number(
+				lot.colorant || 0
+			);
+
+		}
+
+	}
+
+	saveStocks();
+
+	saveColorants();
+	
+	mouvements.unshift({
+
+		type:"Production",
+
+		article:"Liquide AC100",
+
+		quantite:
+		-lot.liquide,
+
+		date:
+		now.toLocaleString(),
+
+		commentaire:
+		numeroLot
+
+	});
+
+	mouvements.unshift({
+
+		type:"Production",
+
+		article:"Poudre AC100",
+
+		quantite:
+		-lot.poudre,
+
+		date:
+		now.toLocaleString(),
+
+		commentaire:
+		numeroLot
+
+	});
+
+	if(
+		lot.retardataire > 0
+	){
+
+		mouvements.unshift({
+
+			type:"Production",
+
+			article:"Retardataire",
+
+			quantite:
+			-lot.retardataire,
+
+			date:
+			now.toLocaleString(),
+
+			commentaire:
+			numeroLot
+
+		});
+
+	}
+	
+	if(
+		colorantChoisi
+		&&
+		lot.colorant > 0
+	){
+
+		mouvements.unshift({
+
+			type:"Production",
+
+			article:
+			colorantChoisi,
+
+			quantite:
+			-lot.colorant,
+
+			date:
+			now.toLocaleString(),
+
+			commentaire:
+			numeroLot
+
+		});
+
+	}
+
+	saveMouvements();
+	
     saveLots(lots);
 
     document
@@ -2405,6 +2925,528 @@ Pièces :
 
 }
 
+function renderColorants(){
+
+    const container =
+
+    document
+    .getElementById(
+        "colorantsContainer"
+    );
+
+    container.innerHTML = "";
+
+    colorants.forEach(
+
+        (colorant,index)=>{
+
+            const card =
+
+            document.createElement(
+                "div"
+            );
+
+            card.className =
+            "card";
+
+			card.innerHTML =
+
+			`
+			<h3>
+			${colorant.nom}
+			</h3>
+
+			<div>
+			Stock :
+			<b>
+			${colorant.stock || 0} g
+			</b>
+			</div>
+
+			<div>
+			Stock mini :
+			<b>
+			${colorant.stockMini || 0} g
+			</b>
+			</div>
+
+			<br>
+
+			<button
+			class="action-btn"
+			onclick="modifierColorant(${index})">
+
+			✏ Modifier
+
+			</button>
+
+			<button
+			class="action-btn"
+			onclick="supprimerColorant(${index})">
+
+			🗑 Supprimer
+
+			</button>
+			`;
+
+            container.appendChild(
+                card
+            );
+
+        }
+
+    );
+
+    remplirListeColorants();
+
+}
+
+function getEtatStock(
+    stock,
+    mini
+){
+
+    stock = Number(stock) || 0;
+    mini = Number(mini) || 0;
+
+    if(stock <= 0){
+
+        return "🔴 Rupture";
+
+    }
+
+    if(stock <= mini){
+
+        return "🟠 Sous mini";
+
+    }
+
+    return "🟢 OK";
+
+}
+
+function renderStocks(){
+
+    const container =
+
+    document
+    .getElementById(
+        "stocksContainer"
+    );
+
+    container.innerHTML =
+
+    `
+    <table
+    style="
+        width:100%;
+        border-collapse:collapse;
+    ">
+
+        <thead>
+
+            <tr>
+
+				<th style="border:1px solid #ccc;padding:8px;">
+				Article
+				</th>
+
+				<th style="border:1px solid #ccc;padding:8px;">
+				Stock
+				</th>
+
+				<th style="border:1px solid #ccc;padding:8px;">
+				Stock mini
+				</th>
+
+				<th style="border:1px solid #ccc;padding:8px;">
+				État
+				</th>
+				
+				<th style="border:1px solid #ccc;padding:8px;">
+				Action
+				</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="stocksTableBody">
+
+        </tbody>
+
+    </table>
+    `;
+
+    const tbody =
+
+    document
+    .getElementById(
+        "stocksTableBody"
+    );
+
+    tbody.innerHTML +=
+
+    `
+    <tr>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        Liquide AC100
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.liquide.stock} g
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.liquide.mini} g
+        </td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+		${getEtatStock(
+			stocks.liquide.stock,
+			stocks.liquide.mini
+		)}
+		</td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+
+		<button
+		class="action-btn"
+		onclick="receptionStock('liquide','Liquide AC100')">
+
+		📥 Réception
+
+		</button>
+
+		<button
+		class="action-btn"
+		onclick="ajusterStock('liquide','Liquide AC100')">
+
+		🛠 Ajuster
+
+		</button>
+
+		</td>
+
+    </tr>
+
+    <tr>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        Poudre AC100
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.poudre.stock} g
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.poudre.mini} g
+        </td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+		${getEtatStock(
+			stocks.poudre.stock,
+			stocks.poudre.mini
+		)}
+		</td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+
+		<button
+		class="action-btn"
+		onclick="receptionStock('poudre','Poudre AC100')">
+
+		📥 Réception
+
+		</button>
+		
+		<button
+		class="action-btn"
+		onclick="ajusterStock('poudre','Poudre AC100')">
+
+		🛠 Ajuster
+
+		</button>
+
+		</td>
+
+    </tr>
+
+    <tr>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        Retardataire
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.retardataire.stock} g
+        </td>
+
+        <td style="border:1px solid #ccc;padding:8px;">
+        ${stocks.retardataire.mini} g
+        </td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+		${getEtatStock(
+			stocks.retardataire.stock,
+			stocks.retardataire.mini
+		)}
+		</td>
+		
+		<td style="border:1px solid #ccc;padding:8px;">
+
+		<button
+		class="action-btn"
+		onclick="receptionStock('retardataire','Retardataire')">
+
+		📥 Réception
+
+		</button>
+		
+		<button
+		class="action-btn"
+		onclick="ajusterStock('retardataire','Retardataire')">
+
+		🛠 Ajuster
+
+		</button>
+
+		</td>
+
+    </tr>
+    `;
+
+    colorants.forEach(
+
+		(colorant,index)=>{
+
+			tbody.innerHTML +=
+
+			`
+			<tr>
+
+				<td style="border:1px solid #ccc;padding:8px;">
+				🎨 ${colorant.nom}
+				</td>
+
+				<td style="border:1px solid #ccc;padding:8px;">
+				${colorant.stock || 0} g
+				</td>
+
+				<td style="border:1px solid #ccc;padding:8px;">
+				${colorant.stockMini || 0} g
+				</td>
+
+				<td style="border:1px solid #ccc;padding:8px;">
+				${getEtatStock(
+					colorant.stock,
+					colorant.stockMini
+				)}
+				</td>
+
+				<td style="border:1px solid #ccc;padding:8px;">
+
+					<button
+					class="action-btn"
+					onclick="receptionColorant(${index})">
+
+					📥 Réception
+
+					</button>
+					
+					<button
+					class="action-btn"
+					onclick="ajusterColorant(${index})">
+
+					🛠 Ajuster
+
+					</button>
+
+				</td>
+
+			</tr>
+			`;
+
+		}
+
+	);
+
+}
+
+function renderMouvements(){
+
+    const container =
+
+    document
+    .getElementById(
+        "mouvementsContainer"
+    );
+	
+	const filtreType =
+
+	document
+	.getElementById(
+		"filtreTypeMouvement"
+	)
+	?.value || "";
+
+	const filtreArticle =
+
+	document
+	.getElementById(
+		"filtreArticleMouvement"
+	)
+	?.value
+	.toLowerCase()
+	.trim() || "";
+
+	const mouvementsAffiches =
+
+	mouvements.filter(
+
+		mouvement=>{
+
+			const okType =
+
+			!filtreType
+
+			||
+
+			mouvement.type ===
+			filtreType;
+
+			const okArticle =
+
+			!filtreArticle
+
+			||
+
+			mouvement.article
+			.toLowerCase()
+			.includes(
+				filtreArticle
+			);
+
+			return (
+				okType
+				&&
+				okArticle
+			);
+
+		}
+
+	);
+
+    if(
+        mouvementsAffiches.length === 0
+    ){
+
+        container.innerHTML =
+
+        `
+        <div class="card">
+
+            Aucun mouvement enregistré
+
+        </div>
+        `;
+
+        return;
+
+    }
+
+    container.innerHTML =
+
+    `
+    <table
+    style="
+        width:100%;
+        border-collapse:collapse;
+    ">
+
+        <thead>
+
+            <tr>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Date
+                </th>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Type
+                </th>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Article
+                </th>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Quantité
+                </th>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Commentaire
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody
+        id="mouvementsTableBody">
+
+        </tbody>
+
+    </table>
+    `;
+
+    const tbody =
+
+    document
+    .getElementById(
+        "mouvementsTableBody"
+    );
+
+    mouvementsAffiches.forEach(
+
+        mouvement=>{
+
+            tbody.innerHTML +=
+
+            `
+            <tr>
+
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${mouvement.date}
+                </td>
+
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${mouvement.type}
+                </td>
+
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${mouvement.article}
+                </td>
+
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${mouvement.quantite} g
+                </td>
+
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${mouvement.commentaire || ""}
+                </td>
+
+            </tr>
+            `;
+
+        }
+
+    );
+
+}
+
 /* =====================================================
    MODIFICATION
 ===================================================== */
@@ -2572,21 +3614,30 @@ exporterExcel
 
 function exporterDonnees(){
 
-    const backup = {
+	const backup = {
 
-        version : "V5",
+		version : "V5.3",
 
-        dateExport :
-        new Date()
-        .toLocaleString(),
+		dateExport :
+		new Date()
+		.toLocaleString(),
 
-        references :
-        references,
+		references :
+		references,
 
-        lots :
-        getLots()
+		colorants :
+		colorants,
 
-    };
+		stocks :
+		stocks,
+
+		mouvements :
+		mouvements,
+
+		lots :
+		getLots()
+
+	};
 
     const contenu =
     JSON.stringify(
@@ -2698,20 +3749,63 @@ function importerDonnees(event){
 
             }
 
-            references =
-            data.references;
+			references =
+			data.references || [];
 
-            saveReferences();
+			saveReferences();
 
-            saveLots(
-                data.lots
-            );
+			saveLots(
+				data.lots || []
+			);
 
-            renderReferences();
+			/* ==========================
+			   V5.3
+			========================== */
 
-            renderHistorique();
+			if(
+				data.colorants
+			){
 
-            refreshAllProductionLists();
+				colorants =
+				data.colorants;
+
+				saveColorants();
+
+			}
+
+			if(
+				data.stocks
+			){
+
+				stocks =
+				data.stocks;
+
+				saveStocks();
+
+			}
+
+			if(
+				data.mouvements
+			){
+
+				mouvements =
+				data.mouvements;
+
+				saveMouvements();
+
+			}
+
+			renderReferences();
+
+			renderHistorique();
+
+			renderColorants();
+
+			renderStocks();
+
+			renderMouvements();
+
+			refreshAllProductionLists();
 
             alert(
 
@@ -3009,6 +4103,8 @@ renderHistorique();
 
 afficherStatsSauvegarde();
 
+remplirListeColorants();
+
 console.log(
     "Jesmonite V4 prêt"
 );
@@ -3205,14 +4301,295 @@ function(index){
         `statut-${index}`
     );
 
-    lots[index].statut =
+    const ancienStatut =
+    lots[index].statut ||
+    "Produit";
+
+    const nouveauStatut =
     select.value;
+
+    if(
+        ancienStatut ===
+        nouveauStatut
+    ){
+        return;
+    }
+
+    const lot =
+    lots[index];
+
+    /* ======================
+       Produit -> Annulé
+    ====================== */
+
+    if(
+        ancienStatut ===
+        "Produit"
+
+        &&
+
+        nouveauStatut ===
+        "Annule"
+    ){
+
+        stocks.liquide.stock +=
+        lot.liquide;
+
+        stocks.poudre.stock +=
+        lot.poudre;
+
+        stocks.retardataire.stock +=
+        lot.retardataire;
+
+        const colorant =
+
+        colorants.find(
+            c =>
+            c.nom ===
+            lot.couleur
+        );
+
+        if(colorant){
+
+            colorant.stock +=
+            lot.colorant;
+
+        }
+
+		mouvements.unshift({
+
+			type:"Annulation",
+
+			article:"Liquide AC100",
+
+			quantite:
+			lot.liquide,
+
+			date:
+			new Date()
+			.toLocaleString(),
+
+			commentaire:
+			lot.lot
+
+		});
+
+		mouvements.unshift({
+
+			type:"Annulation",
+
+			article:"Poudre AC100",
+
+			quantite:
+			lot.poudre,
+
+			date:
+			new Date()
+			.toLocaleString(),
+
+			commentaire:
+			lot.lot
+
+		});
+
+		if(
+			lot.retardataire > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Annulation",
+
+				article:"Retardataire",
+
+				quantite:
+				lot.retardataire,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
+
+		if(
+			lot.couleur
+			&&
+			lot.colorant > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Annulation",
+
+				article:
+				lot.couleur,
+
+				quantite:
+				lot.colorant,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
+
+    }
+
+    /* ======================
+       Annulé -> Produit
+    ====================== */
+
+    if(
+        ancienStatut ===
+        "Annule"
+
+        &&
+
+        nouveauStatut ===
+        "Produit"
+    ){
+
+        stocks.liquide.stock -=
+        lot.liquide;
+
+        stocks.poudre.stock -=
+        lot.poudre;
+
+        stocks.retardataire.stock -=
+        lot.retardataire;
+
+        const colorant =
+
+        colorants.find(
+            c =>
+            c.nom ===
+            lot.couleur
+        );
+
+        if(colorant){
+
+            colorant.stock -=
+            lot.colorant;
+
+        }
+
+		mouvements.unshift({
+
+			type:"Production",
+
+			article:"Liquide AC100",
+
+			quantite:
+			-lot.liquide,
+
+			date:
+			new Date()
+			.toLocaleString(),
+
+			commentaire:
+			lot.lot
+
+		});
+
+		mouvements.unshift({
+
+			type:"Production",
+
+			article:"Poudre AC100",
+
+			quantite:
+			-lot.poudre,
+
+			date:
+			new Date()
+			.toLocaleString(),
+
+			commentaire:
+			lot.lot
+
+		});
+
+		if(
+			lot.retardataire > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Production",
+
+				article:"Retardataire",
+
+				quantite:
+				-lot.retardataire,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
+
+		if(
+			lot.couleur
+			&&
+			lot.colorant > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Production",
+
+				article:
+				lot.couleur,
+
+				quantite:
+				-lot.colorant,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
+
+    }
+
+    lots[index].statut =
+    nouveauStatut;
 
     saveLots(lots);
 
+    saveStocks();
+
+    saveColorants();
+
+    saveMouvements();
+
+    renderStocks();
+
+    renderMouvements();
+
     select.style.background =
 
-    select.value ===
+    nouveauStatut ===
     "Annule"
 
     ?
@@ -3464,6 +4841,523 @@ if(
   .register(
     "./service-worker.js"
   );
+
+}
+
+document
+.getElementById(
+    "btnAddColorant"
+)
+.addEventListener(
+"click",
+()=>{
+
+    const nom =
+
+    document
+    .getElementById(
+        "newColorantName"
+    )
+    .value
+    .trim();
+
+    if(!nom){
+
+        return;
+
+    }
+
+	colorants.push({
+
+		nom:nom,
+
+		stock:
+
+		Number(
+			document
+			.getElementById(
+				"newColorantStock"
+			)
+			.value
+		) || 0,
+
+		stockMini:
+
+		Number(
+			document
+			.getElementById(
+				"newColorantMini"
+			)
+			.value
+		) || 0
+
+	});
+	
+
+    saveColorants();
+
+    renderColorants();
+
+    document
+    .getElementById(
+        "newColorantName"
+    )
+    .value = "";
+
+}
+);
+
+window.supprimerColorant =
+function(index){
+
+    if(
+        !confirm(
+            "Supprimer ce colorant ?"
+        )
+    ){
+        return;
+    }
+
+    colorants.splice(
+        index,
+        1
+    );
+
+    saveColorants();
+
+    renderColorants();
+
+}
+
+window.modifierColorant =
+function(index){
+
+    const colorant =
+    colorants[index];
+
+    const nouveauNom =
+    prompt(
+        "Nom",
+        colorant.nom
+    );
+
+    if(
+        nouveauNom === null
+    ){
+        return;
+    }
+
+    const nouveauStock =
+    prompt(
+        "Stock",
+        colorant.stock || 0
+    );
+
+    if(
+        nouveauStock === null
+    ){
+        return;
+    }
+
+    const nouveauStockMini =
+    prompt(
+        "Stock mini",
+        colorant.stockMini || 0
+    );
+
+    if(
+        nouveauStockMini === null
+    ){
+        return;
+    }
+
+    colorant.nom =
+    nouveauNom;
+
+    colorant.stock =
+    Number(
+        nouveauStock
+    ) || 0;
+
+    colorant.stockMini =
+    Number(
+        nouveauStockMini
+    ) || 0;
+
+    saveColorants();
+
+    renderColorants();
+
+};
+
+window.modifierStock =
+function(article){
+
+    const stockActuel =
+
+    stocks[article].stock;
+
+    const nouveauStock =
+    prompt(
+
+        "Stock actuel",
+
+        stockActuel
+
+    );
+
+    if(
+        nouveauStock === null
+    ){
+        return;
+    }
+
+    const stockMini =
+    prompt(
+
+        "Stock mini",
+
+        stocks[article].mini
+
+    );
+
+    if(
+        stockMini === null
+    ){
+        return;
+    }
+
+    stocks[article].stock =
+    Number(
+        nouveauStock
+    ) || 0;
+
+    stocks[article].mini =
+    Number(
+        stockMini
+    ) || 0;
+
+    saveStocks();
+
+    renderStocks();
+
+};
+
+function ajouterMouvementTest(){
+
+    mouvements.unshift({
+
+        type:"Test",
+
+        article:"Liquide AC100",
+
+        quantite:1000,
+
+        date:
+        new Date()
+        .toLocaleString(),
+
+        commentaire:
+        "Test"
+
+    });
+
+    saveMouvements();
+
+}
+
+window.receptionStock =
+function(cle,libelle){
+
+    const quantite =
+
+    prompt(
+
+        `Réception ${libelle}\n\nQuantité reçue (g)`,
+
+        "0"
+
+    );
+
+    if(
+        quantite === null
+    ){
+        return;
+    }
+
+    const qte =
+    Number(quantite);
+
+    if(
+        qte <= 0
+    ){
+        return;
+    }
+
+    stocks[cle].stock += qte;
+
+    saveStocks();
+
+    mouvements.unshift({
+
+        type:"Réception",
+
+        article:libelle,
+
+        quantite:qte,
+
+        date:
+        new Date()
+        .toLocaleString(),
+
+        commentaire:"Réception"
+
+    });
+
+    saveMouvements();
+
+    renderStocks();
+
+};
+
+window.receptionColorant =
+function(index){
+
+    const colorant =
+    colorants[index];
+
+    const quantite =
+
+    prompt(
+
+        `Réception ${colorant.nom}\n\nQuantité reçue (g)`,
+
+        "0"
+
+    );
+
+    if(
+        quantite === null
+    ){
+        return;
+    }
+
+    const qte =
+    Number(quantite);
+
+    if(
+        qte <= 0
+    ){
+        return;
+    }
+
+    colorant.stock =
+    (colorant.stock || 0)
+    + qte;
+
+    saveColorants();
+
+    mouvements.unshift({
+
+        type:"Réception",
+
+        article:colorant.nom,
+
+        quantite:qte,
+
+        date:
+        new Date()
+        .toLocaleString(),
+
+        commentaire:"Réception"
+
+    });
+
+    saveMouvements();
+
+    renderStocks();
+
+};
+
+window.ajusterStock =
+function(cle,libelle){
+
+    const stockActuel =
+
+    stocks[cle].stock;
+
+    const stockReel =
+
+    prompt(
+
+        `Ajustement ${libelle}
+
+Stock théorique :
+${stockActuel} g
+
+Stock réel constaté :`,
+
+        stockActuel
+
+    );
+
+    if(
+        stockReel === null
+    ){
+        return;
+    }
+
+    const reel =
+    Number(stockReel);
+
+    const ecart =
+    reel - stockActuel;
+
+    stocks[cle].stock =
+    reel;
+
+    saveStocks();
+
+    mouvements.unshift({
+
+        type:"Ajustement",
+
+        article:libelle,
+
+        quantite:ecart,
+
+        date:
+        new Date()
+        .toLocaleString(),
+
+        commentaire:
+        "Inventaire"
+
+    });
+
+    saveMouvements();
+
+    renderStocks();
+
+    renderMouvements();
+
+};
+
+window.ajusterColorant =
+function(index){
+
+    const colorant =
+    colorants[index];
+
+    const stockActuel =
+
+    Number(
+        colorant.stock || 0
+    );
+
+    const stockReel =
+
+    prompt(
+
+        `Ajustement ${colorant.nom}
+
+Stock théorique :
+${stockActuel} g
+
+Stock réel constaté :`,
+
+        stockActuel
+
+    );
+
+    if(
+        stockReel === null
+    ){
+        return;
+    }
+
+    const reel =
+    Number(stockReel);
+
+    const ecart =
+    reel - stockActuel;
+
+    colorant.stock =
+    reel;
+
+    saveColorants();
+
+    mouvements.unshift({
+
+        type:"Ajustement",
+
+        article:
+        colorant.nom,
+
+        quantite:
+        ecart,
+
+        date:
+        new Date()
+        .toLocaleString(),
+
+        commentaire:
+        "Inventaire"
+
+    });
+
+    saveMouvements();
+
+    renderStocks();
+
+    renderMouvements();
+
+};
+
+function initialiserGestionStock(){
+
+    if(
+        !confirm(
+`Cette action :
+
+✅ remet les stocks à zéro
+
+✅ supprime tous les mouvements
+
+✅ conserve les références
+
+✅ conserve les colorants
+
+✅ conserve l'historique de production
+
+Voulez-vous continuer ?`
+        )
+    ){
+        return;
+    }
+
+    stocks.liquide.stock = 0;
+    stocks.poudre.stock = 0;
+    stocks.retardataire.stock = 0;
+
+    colorants.forEach(
+        colorant=>{
+            colorant.stock = 0;
+        }
+    );
+
+    mouvements = [];
+
+    saveStocks();
+    saveColorants();
+    saveMouvements();
+
+    renderStocks();
+    renderMouvements();
+
+    alert(
+        "Gestion du stock réinitialisée."
+    );
 
 }
 
