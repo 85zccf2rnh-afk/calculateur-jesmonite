@@ -639,18 +639,6 @@ Colorants
 id="newColorantName"
 placeholder="Nom du colorant">
 
-<input
-id="newColorantStock"
-type="number"
-placeholder="Stock actuel"
-value="0">
-
-<input
-id="newColorantMini"
-type="number"
-placeholder="Stock mini"
-value="0">
-
 <button
 class="action-btn"
 id="btnAddColorant">
@@ -658,6 +646,31 @@ id="btnAddColorant">
 ➕ Ajouter
 
 </button>
+
+</div>
+
+<div class="card">
+
+<input
+id="colorantSearch"
+placeholder="Rechercher un colorant">
+
+<select
+id="colorantSort">
+
+    <option value="az">
+    A → Z
+    </option>
+
+    <option value="za">
+    Z → A
+    </option>
+
+</select>
+
+<div
+id="colorantCounter">
+</div>
 
 </div>
 
@@ -682,9 +695,43 @@ class="page">
 Stocks
 </h2>
 
-<div id="stocksContainer">
+<input
+id="stockSearch"
+placeholder="Rechercher un article">
+
+<select
+id="stockSort">
+
+    <option value="az">
+    A → Z
+    </option>
+
+    <option value="za">
+    Z → A
+    </option>
+
+</select>
+
+<select
+id="stockFilter">
+
+    <option value="all">
+    Tous
+    </option>
+
+    <option value="low">
+    Sous stock mini
+    </option>
+
+    <option value="rupture">
+    Rupture
+    </option>
+
+</select>
 
 </div>
+
+<div id="stocksContainer">
 
 </div>
 
@@ -2927,6 +2974,69 @@ Pièces :
 
 function renderColorants(){
 
+    const filtre =
+
+    document
+    .getElementById(
+        "colorantSearch"
+    )
+    .value
+    .toLowerCase()
+    .trim();
+
+    const tri =
+
+    document
+    .getElementById(
+        "colorantSort"
+    )
+    .value;
+
+    let colorantsAffichage =
+    [...colorants];
+
+    if(
+        tri === "za"
+    ){
+
+        colorantsAffichage.sort(
+
+            (a,b)=>
+
+            b.nom.localeCompare(
+                a.nom
+            )
+
+        );
+
+    }else{
+
+        colorantsAffichage.sort(
+
+            (a,b)=>
+
+            a.nom.localeCompare(
+                b.nom
+            )
+
+        );
+
+    }
+
+    colorantsAffichage =
+
+    colorantsAffichage.filter(
+
+        colorant =>
+
+        colorant.nom
+        .toLowerCase()
+        .includes(
+            filtre
+        )
+
+    );
+
     const container =
 
     document
@@ -2934,68 +3044,105 @@ function renderColorants(){
         "colorantsContainer"
     );
 
-    container.innerHTML = "";
+    container.innerHTML =
 
-    colorants.forEach(
+    `
+    <table
+    style="
+        width:100%;
+        border-collapse:collapse;
+    ">
 
-        (colorant,index)=>{
+        <thead>
 
-            const card =
+            <tr>
 
-            document.createElement(
-                "div"
+                <th style="border:1px solid #ccc;padding:8px;">
+                Colorant
+                </th>
+
+                <th style="border:1px solid #ccc;padding:8px;">
+                Actions
+                </th>
+
+            </tr>
+
+        </thead>
+
+        <tbody
+        id="colorantsTableBody">
+
+        </tbody>
+
+    </table>
+    `;
+
+    const tbody =
+
+    document
+    .getElementById(
+        "colorantsTableBody"
+    );
+
+    colorantsAffichage.forEach(
+
+        colorant=>{
+
+            const index =
+
+            colorants.findIndex(
+
+                c =>
+
+                c.nom ===
+                colorant.nom
+
             );
 
-            card.className =
-            "card";
+            tbody.innerHTML +=
 
-			card.innerHTML =
+            `
+            <tr>
 
-			`
-			<h3>
-			${colorant.nom}
-			</h3>
+                <td style="border:1px solid #ccc;padding:8px;">
+                ${colorant.nom}
+                </td>
 
-			<div>
-			Stock :
-			<b>
-			${colorant.stock || 0} g
-			</b>
-			</div>
+                <td style="border:1px solid #ccc;padding:8px;">
 
-			<div>
-			Stock mini :
-			<b>
-			${colorant.stockMini || 0} g
-			</b>
-			</div>
+                    <button
+                    class="action-btn"
+                    onclick="modifierColorant(${index})">
 
-			<br>
+                    ✏ Modifier
 
-			<button
-			class="action-btn"
-			onclick="modifierColorant(${index})">
+                    </button>
 
-			✏ Modifier
+                    <button
+                    class="action-btn"
+                    onclick="supprimerColorant(${index})">
 
-			</button>
+                    🗑 Supprimer
 
-			<button
-			class="action-btn"
-			onclick="supprimerColorant(${index})">
+                    </button>
 
-			🗑 Supprimer
+                </td>
 
-			</button>
-			`;
-
-            container.appendChild(
-                card
-            );
+            </tr>
+            `;
 
         }
 
     );
+
+    document
+    .getElementById(
+        "colorantCounter"
+    )
+    .textContent =
+
+    `${colorantsAffichage.length}
+    colorant(s) trouvé(s)`;
 
     remplirListeColorants();
 
@@ -3025,6 +3172,48 @@ function getEtatStock(
 
 }
 
+function afficherArticleStock(
+    stock,
+    mini,
+    filtreStock
+){
+
+    if(
+        filtreStock === "all"
+    ){
+        return true;
+    }
+
+    if(
+        filtreStock === "low"
+    ){
+
+        return (
+
+            stock > 0
+
+            &&
+
+            stock <= mini
+
+        );
+
+    }
+
+    if(
+        filtreStock === "rupture"
+    ){
+
+        return (
+            stock <= 0
+        );
+
+    }
+
+    return true;
+
+}
+
 function renderStocks(){
 
     const container =
@@ -3033,6 +3222,32 @@ function renderStocks(){
     .getElementById(
         "stocksContainer"
     );
+	
+	const filtreTexte =
+
+	document
+	.getElementById(
+		"stockSearch"
+	)
+	?.value
+	.toLowerCase()
+	.trim() || "";
+
+	const tri =
+
+	document
+	.getElementById(
+		"stockSort"
+	)
+	?.value || "az";
+
+	const filtreStock =
+
+	document
+	.getElementById(
+		"stockFilter"
+	)
+	?.value || "all";
 
     container.innerHTML =
 
@@ -3095,12 +3310,16 @@ function renderStocks(){
         </td>
 
         <td style="border:1px solid #ccc;padding:8px;">
-        ${stocks.liquide.stock} g
+		${Math.round(
+			stocks.liquide.stock || 0
+		)} g
         </td>
 
-        <td style="border:1px solid #ccc;padding:8px;">
-        ${stocks.liquide.mini} g
-        </td>
+		<td style="border:1px solid #ccc;padding:8px;">
+		${Math.round(
+			stocks.liquide.mini || 0
+		)} g
+		</td>
 		
 		<td style="border:1px solid #ccc;padding:8px;">
 		${getEtatStock(
@@ -3126,6 +3345,14 @@ function renderStocks(){
 		🛠 Ajuster
 
 		</button>
+		
+		<button
+		class="action-btn"
+		onclick="modifierMiniStock('liquide','Liquide AC100')">
+
+		⚙️ Mini
+
+		</button>
 
 		</td>
 
@@ -3138,11 +3365,15 @@ function renderStocks(){
         </td>
 
         <td style="border:1px solid #ccc;padding:8px;">
-        ${stocks.poudre.stock} g
+		${Math.round(
+			stocks.poudre.stock || 0
+		)} g
         </td>
 
         <td style="border:1px solid #ccc;padding:8px;">
-        ${stocks.poudre.mini} g
+		${Math.round(
+			stocks.poudre.mini || 0
+		)} g
         </td>
 		
 		<td style="border:1px solid #ccc;padding:8px;">
@@ -3169,6 +3400,14 @@ function renderStocks(){
 		🛠 Ajuster
 
 		</button>
+		
+		<button
+		class="action-btn"
+		onclick="modifierMiniStock('poudre','Poudre AC100')">
+
+		⚙️ Mini
+
+		</button>
 
 		</td>
 
@@ -3181,7 +3420,9 @@ function renderStocks(){
         </td>
 
         <td style="border:1px solid #ccc;padding:8px;">
-        ${stocks.retardataire.stock} g
+        ${Number(
+			stocks.retardataire.stock || 0
+		).toFixed(1)} g
         </td>
 
         <td style="border:1px solid #ccc;padding:8px;">
@@ -3212,15 +3453,104 @@ function renderStocks(){
 		🛠 Ajuster
 
 		</button>
+		
+		<button
+		class="action-btn"
+		onclick="modifierMiniStock('retardataire','Retardataire')">
+
+		⚙️ Mini
+
+		</button>
 
 		</td>
 
     </tr>
     `;
 
-    colorants.forEach(
+	colorants
+	.filter(
+
+		colorant =>{
+
+			const okTexte =
+
+			colorant.nom
+			.toLowerCase()
+			.includes(
+				filtreTexte
+			);
+
+			let okStock = true;
+
+			if(
+				filtreStock === "low"
+			){
+
+				okStock =
+
+				colorant.stock > 0
+
+				&&
+
+				colorant.stock <=
+				colorant.stockMini;
+
+			}
+
+			if(
+				filtreStock === "rupture"
+			){
+
+				okStock =
+
+				colorant.stock <= 0;
+
+			}
+
+			return (
+				okTexte
+				&&
+				okStock
+			);
+
+		}
+
+	)
+	.sort(
+
+		(a,b)=>
+
+		tri === "za"
+
+		?
+
+		b.nom.localeCompare(
+			a.nom
+		)
+
+		:
+
+		a.nom.localeCompare(
+			b.nom
+		)
+
+	)
+	
+	.forEach(
 
 		(colorant,index)=>{
+
+			const vraiIndex =
+
+			colorants.findIndex(
+
+				c =>
+
+				c.nom ===
+
+				colorant.nom
+
+			);
 
 			tbody.innerHTML +=
 
@@ -3232,11 +3562,15 @@ function renderStocks(){
 				</td>
 
 				<td style="border:1px solid #ccc;padding:8px;">
-				${colorant.stock || 0} g
+				${Number(
+					colorant.stock || 0
+				).toFixed(1)} g
 				</td>
 
 				<td style="border:1px solid #ccc;padding:8px;">
-				${colorant.stockMini || 0} g
+				${Math.round(
+					colorant.stockMini || 0
+				)} g
 				</td>
 
 				<td style="border:1px solid #ccc;padding:8px;">
@@ -3250,7 +3584,7 @@ function renderStocks(){
 
 					<button
 					class="action-btn"
-					onclick="receptionColorant(${index})">
+					onclick="receptionColorant(${vraiIndex})">
 
 					📥 Réception
 
@@ -3258,9 +3592,17 @@ function renderStocks(){
 					
 					<button
 					class="action-btn"
-					onclick="ajusterColorant(${index})">
+					onclick="ajusterColorant(${vraiIndex})">
 
 					🛠 Ajuster
+
+					</button>
+
+					<button
+					class="action-btn"
+					onclick="modifierMiniColorant(${vraiIndex})">
+
+					⚙️ Mini
 
 					</button>
 
@@ -3585,6 +3927,51 @@ document
 .addEventListener(
 "change",
 renderReferences
+);
+
+document
+.getElementById(
+    "colorantSearch"
+)
+.addEventListener(
+    "input",
+    renderColorants
+);
+
+document
+.getElementById(
+    "colorantSort"
+)
+.addEventListener(
+    "change",
+    renderColorants
+);
+
+document
+.getElementById(
+    "stockSearch"
+)
+.addEventListener(
+    "input",
+    renderStocks
+);
+
+document
+.getElementById(
+    "stockSort"
+)
+.addEventListener(
+    "change",
+    renderStocks
+);
+
+document
+.getElementById(
+    "stockFilter"
+)
+.addEventListener(
+    "change",
+    renderStocks
 );
 
 /* =====================================================
@@ -4866,30 +5253,64 @@ document
         return;
 
     }
+	
+	if(
+
+		colorants.some(
+
+			c =>
+
+			c.nom.toLowerCase()
+			===
+			nom.toLowerCase()
+
+		)
+
+	){
+
+		alert(
+			"Ce colorant existe déjà."
+		);
+
+		return;
+
+	}
+
+	if(
+
+		colorants.some(
+
+			c =>
+
+			c.nom
+			.toLowerCase()
+			.trim()
+
+			===
+
+			nom
+			.toLowerCase()
+			.trim()
+
+		)
+
+	){
+
+		alert(
+			"Ce colorant existe déjà."
+		);
+
+		return;
+
+	}
 
 	colorants.push({
 
 		nom:nom,
 
-		stock:
+		stock:0,
 
-		Number(
-			document
-			.getElementById(
-				"newColorantStock"
-			)
-			.value
-		) || 0,
-
-		stockMini:
-
-		Number(
-			document
-			.getElementById(
-				"newColorantMini"
-			)
-			.value
-		) || 0
+		stockMini:0
 
 	});
 	
@@ -4947,46 +5368,46 @@ function(index){
         return;
     }
 
-    const nouveauStock =
-    prompt(
-        "Stock",
-        colorant.stock || 0
-    );
-
     if(
-        nouveauStock === null
-    ){
-        return;
-    }
 
-    const nouveauStockMini =
-    prompt(
-        "Stock mini",
-        colorant.stockMini || 0
-    );
+        colorants.some(
 
-    if(
-        nouveauStockMini === null
+            (c,i)=>
+
+            i !== index
+
+            &&
+
+            c.nom
+            .toLowerCase()
+            .trim()
+
+            ===
+
+            nouveauNom
+            .toLowerCase()
+            .trim()
+
+        )
+
     ){
+
+        alert(
+            "Ce colorant existe déjà."
+        );
+
         return;
+
     }
 
     colorant.nom =
-    nouveauNom;
-
-    colorant.stock =
-    Number(
-        nouveauStock
-    ) || 0;
-
-    colorant.stockMini =
-    Number(
-        nouveauStockMini
-    ) || 0;
+    nouveauNom.trim();
 
     saveColorants();
 
     renderColorants();
+
+    remplirListeColorants();
 
 };
 
@@ -5360,6 +5781,69 @@ Voulez-vous continuer ?`
     );
 
 }
+
+window.modifierMiniStock =
+function(cle,libelle){
+
+    const nouveauMini =
+
+    prompt(
+
+        `Stock mini ${libelle}`,
+
+        stocks[cle].mini || 0
+
+    );
+
+    if(
+        nouveauMini === null
+    ){
+        return;
+    }
+
+    stocks[cle].mini =
+    Number(
+        nouveauMini
+    ) || 0;
+
+    saveStocks();
+
+    renderStocks();
+
+};
+
+window.modifierMiniColorant =
+function(index){
+
+    const colorant =
+    colorants[index];
+
+    const nouveauMini =
+
+    prompt(
+
+        `Stock mini ${colorant.nom}`,
+
+        colorant.stockMini || 0
+
+    );
+
+    if(
+        nouveauMini === null
+    ){
+        return;
+    }
+
+    colorant.stockMini =
+    Number(
+        nouveauMini
+    ) || 0;
+
+    saveColorants();
+
+    renderStocks();
+
+};
 
 </script>
 
