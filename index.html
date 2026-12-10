@@ -267,15 +267,26 @@ value="4.5">
 </div>
 
 <div>
-
 <label>
 Colorant
 </label>
-
 <select
 id="couleur">
 </select>
+</div>
 
+<div>
+<label>
+Colorant 2
+</label>
+<select
+id="couleur2">
+
+<option value="">
+Aucun
+</option>
+
+</select>
 </div>
 
 </div>
@@ -298,21 +309,25 @@ value="1">
 
 <br><br>
 
-<button
-class="action-btn"
-id="btnColorStandard">
+<label>
+Colorant 2 (%)
+</label>
 
-Standard 1%
+<input
+id="colorantPct2"
+type="number"
+step="0.01"
+value="0">
 
-</button>
+<br><br>
 
-<button
-class="action-btn"
-id="btnColorBlanc">
+<h3>
+📚 Recettes atelier
+</h3>
 
-Blanc 1,6%
-
-</button>
+<div
+id="recettesContainer">
+</div>
 
 </div>
 
@@ -381,11 +396,22 @@ onclick="viderProduction()">
 
 </div>
 
-<div class="card">
+<div
+class="card"
+id="resultatCard">
 
 <h2>
 Résultat
 </h2>
+
+<div
+id="productionStatus"
+style="
+font-weight:bold;
+margin-bottom:10px;
+color:#15803d;
+">
+</div>
 
 <div class="grid-3">
 
@@ -439,6 +465,17 @@ Colorant
 </div>
 <div
 id="colorant"
+class="result-value">
+0
+</div>
+</div>
+
+<div class="result-box">
+<div class="result-title">
+Colorant 2
+</div>
+<div
+id="colorant2"
 class="result-value">
 0
 </div>
@@ -960,6 +997,46 @@ JSON.parse(
 
 ) || [];
 
+const recettesCouleurs = [
+
+    {
+        nom:"Standard 1%",
+        couleur:"",
+        pct:1,
+        couleur2:"",
+        pct2:0
+    },
+
+    {
+        nom:"Blanc 1,6%",
+        couleur:"Blanc",
+        pct:1.6,
+        couleur2:"",
+        pct2:0
+    },
+
+    {
+        nom:"Lilas",
+        couleur:"Blanc",
+        pct:0.45,
+        couleur2:"Violet",
+        pct2:0.05
+    },
+
+    {
+        nom:"Vert Bouteille",
+        couleur:"Vert",
+        pct:0.8,
+        couleur2:"Noir",
+        pct2:0.2
+    }
+
+];
+
+let productionValidee = false;
+
+let dernierLotValide = "";
+
 function saveMouvements(){
 
     localStorage.setItem(
@@ -995,32 +1072,69 @@ function remplirListeColorants(){
     document.getElementById(
         "couleur"
     );
+	
+	const select2 =
+
+	document
+	.getElementById(
+		"couleur2"
+	);
 
     if(!select){
         return;
     }
 
-    select.innerHTML = "";
+    select.innerHTML =
+
+	`
+	<option value="">
+	Aucun
+	</option>
+	`;
+	
+	select2.innerHTML =
+
+	`
+	<option value="">
+	Aucun
+	</option>
+	`;
 
     colorants.forEach(colorant=>{
 
-        const option =
+		const option =
 
-        document.createElement(
-            "option"
-        );
+		document.createElement(
+			"option"
+		);
 
-        option.value =
-        colorant.nom;
+		option.value =
+		colorant.nom;
 
-        option.textContent =
-        colorant.nom;
+		option.textContent =
+		colorant.nom;
 
-        select.appendChild(
-            option
-        );
+		select.appendChild(
+			option
+		);
 
-    });
+		const option2 =
+
+		document.createElement(
+			"option"
+		);
+
+		option2.value =
+		colorant.nom;
+
+		option2.textContent =
+		colorant.nom;
+
+		select2.appendChild(
+			option2
+		);
+
+	});
 
 }
 
@@ -1299,69 +1413,6 @@ document
 ===================================================== */
 
 document
-.getElementById("btnColorStandard")
-.addEventListener(
-"click",
-()=>{
-
-    document
-    .getElementById("colorantPct")
-    .value = 1;
-
-    if(
-        document
-        .getElementById("couleur")
-        .value === "Blanc"
-    ){
-
-        document
-        .getElementById("couleur")
-        .value = "";
-
-    }
-
-    calculer();
-
-}
-);
-
-document
-.getElementById("btnColorBlanc")
-.addEventListener(
-"click",
-()=>{
-
-    document
-    .getElementById("colorantPct")
-    .value = 1.6;
-
-    const select =
-
-    document.getElementById(
-        "couleur"
-    );
-
-    const blancExiste =
-
-    colorants.some(
-        c => c.nom === "Blanc"
-    );
-
-    if(
-        blancExiste
-    ){
-
-        select.value =
-        "Blanc";
-
-    }
-
-    calculer();
-
-}
-);
-
-document
 .getElementById("btnRetAvec")
 .addEventListener(
 "click",
@@ -1389,6 +1440,24 @@ document
     calculer();
 
 }
+);
+
+document
+.getElementById(
+    "couleur2"
+)
+.addEventListener(
+    "change",
+    calculer
+);
+
+document
+.getElementById(
+    "colorantPct2"
+)
+.addEventListener(
+    "input",
+    calculer
 );
 
 /* =====================================================
@@ -1604,7 +1673,71 @@ ajouterLigne
    CALCULS JESMONITE
 ===================================================== */
 
+function updateEtatProduction(){
+
+    const resultat =
+
+	document
+	.getElementById(
+		"resultatCard"
+	);
+
+    if(
+        !resultat
+    ){
+        return;
+    }
+
+    if(
+        productionValidee
+    ){
+
+        resultat.style.background =
+        "#dcfce7";
+
+        resultat.style.border =
+        "2px solid #16a34a";
+		
+		document
+		.getElementById(
+			"productionStatus"
+		)
+		.innerHTML =
+
+		`
+		✅ Production enregistrée
+
+		<br>
+
+		Lot :
+		${dernierLotValide}
+		`;
+		
+	}else{
+
+		resultat.style.background =
+		"";
+
+		resultat.style.border =
+		"";
+
+		document
+		.getElementById(
+			"productionStatus"
+		)
+		.textContent = "";
+
+	}
+
+}
+
 function calculer(){
+
+	productionValidee = false;
+	
+	dernierLotValide = "";
+
+	updateEtatProduction();
 
     let volumeTotal = 0;
     let piecesTotales = 0;
@@ -1701,6 +1834,15 @@ if(!ref){
         )
         .value
     ) || 0;
+	
+	const colorantPct2 =
+	Number(
+	document
+	.getElementById(
+	"colorantPct2"
+	)
+	.value
+	) || 0;
 
     const retardatairePct =
     Number(
@@ -1747,6 +1889,20 @@ if(!ref){
             )
             *
             colorantPct
+            / 100
+        )
+        .toFixed(1)
+    );
+	
+    const colorant2 =
+    Number(
+        (
+            (
+                liquide +
+                poudre
+            )
+            *
+            colorantPct2
             / 100
         )
         .toFixed(1)
@@ -1800,6 +1956,13 @@ if(!ref){
     )
     .textContent =
     colorant;
+	
+    document
+    .getElementById(
+        "colorant2"
+    )
+    .textContent =
+    colorant2;
 
     document
     .getElementById(
@@ -1817,6 +1980,7 @@ if(!ref){
 [
 "majoration",
 "colorantPct",
+"colorantPct2",
 "retardatairePct"
 ]
 .forEach(id=>{
@@ -1829,6 +1993,24 @@ if(!ref){
     );
 
 });
+
+document
+.getElementById(
+    "couleur"
+)
+.addEventListener(
+    "change",
+    calculer
+);
+
+document
+.getElementById(
+    "couleur2"
+)
+.addEventListener(
+    "change",
+    calculer
+);
 
 /* =====================================================
    INITIALISATION
@@ -1926,6 +2108,13 @@ line
             "couleur"
         )
         .value,
+		
+		couleur2:
+		document
+		.getElementById(
+			"couleur2"
+		)
+		.value,
 
         majoration:
         Number(
@@ -1944,6 +2133,15 @@ line
             )
             .value
         ),
+		
+		colorantPct2:
+		Number(
+		document
+		.getElementById(
+		"colorantPct2"
+		)
+		.value
+		),
 
         retardatairePct:
         Number(
@@ -1998,6 +2196,15 @@ line
             )
             .textContent
         ),
+		
+		colorant2:
+		Number(
+			document
+			.getElementById(
+				"colorant2"
+			)
+			.textContent
+		),
 
         retardataire:
         Number(
@@ -2065,6 +2272,42 @@ line
 			);
 
 		}
+
+	}
+	
+	const colorantChoisi2 =
+
+	document
+	.getElementById(
+	 "couleur2"
+	)
+	.value;
+
+	if(colorantChoisi2){
+
+	 const colorant2Stock =
+
+	 colorants.find(
+	  c =>
+	  c.nom ===
+	  colorantChoisi2
+	 );
+
+	 if(colorant2Stock){
+
+	  colorant2Stock.stock =
+
+	  Number(
+	   colorant2Stock.stock || 0
+	  )
+
+	  -
+
+	  Number(
+	   lot.colorant2 || 0
+	  );
+
+	 }
 
 	}
 
@@ -2154,10 +2397,43 @@ line
 		});
 
 	}
+	
+	if(
+	 colorantChoisi2
+	 &&
+	 lot.colorant2 > 0
+	){
+
+	 mouvements.unshift({
+
+	  type:"Production",
+
+	  article:
+	  colorantChoisi2,
+
+	  quantite:
+	  -lot.colorant2,
+
+	  date:
+	  now.toLocaleString(),
+
+	  commentaire:
+	  numeroLot
+
+	 });
+
+	}
 
 	saveMouvements();
 	
     saveLots(lots);
+	
+	dernierLotValide =
+	numeroLot;
+	
+	productionValidee = true;
+
+	updateEtatProduction();
 
     document
 .getElementById(
@@ -2207,6 +2483,81 @@ renderHistorique();
 afficherStatsSauvegarde();
 
 }
+
+function renderRecettes(){
+
+    const container =
+
+    document
+    .getElementById(
+        "recettesContainer"
+    );
+
+    if(!container){
+        return;
+    }
+
+    container.innerHTML = "";
+
+    recettesCouleurs.forEach(
+
+        (recette,index)=>{
+
+            container.innerHTML +=
+
+            `
+            <button
+            class="action-btn"
+            onclick="appliquerRecette(${index})">
+
+            ${recette.nom}
+
+            </button>
+            `;
+
+        }
+
+    );
+
+}
+
+window.appliquerRecette =
+function(index){
+
+    const recette =
+    recettesCouleurs[index];
+
+    document
+    .getElementById(
+        "couleur"
+    )
+    .value =
+    recette.couleur;
+
+    document
+    .getElementById(
+        "colorantPct"
+    )
+    .value =
+    recette.pct;
+
+    document
+    .getElementById(
+        "couleur2"
+    )
+    .value =
+    recette.couleur2;
+
+    document
+    .getElementById(
+        "colorantPct2"
+    )
+    .value =
+    recette.pct2;
+
+    calculer();
+
+};
 
 /* =====================================================
    HISTORIQUE
@@ -2307,9 +2658,21 @@ function renderHistorique(){
         >
 
             <div>
-            🎨 Couleur :
-            <b>${lot.couleur}</b>
-            </div>
+			🎨 Couleur :
+			<b>${lot.couleur}</b>
+
+			${lot.couleur2 ?
+
+			`
+			<br>
+			🎨 Couleur 2 :
+			<b>${lot.couleur2}</b>
+			`
+
+			:
+
+			""}
+			</div>
 
 			<br>
 
@@ -2359,10 +2722,23 @@ ${lot.statut==="Annule" ? "selected" : ""}>
             ${lot.majoration} %
             </div>
 
-            <div>
-            Colorant :
-            ${lot.colorantPct} %
-            </div>
+			<div>
+			Colorant :
+			${lot.colorantPct} %
+			</div>
+
+			${lot.colorant2 > 0 ?
+
+			`
+			<div>
+			Colorant 2 :
+			${lot.colorantPct2 || 0} %
+			</div>
+			`
+
+			:
+
+			""}
 
             <div>
             Retardataire :
@@ -2399,10 +2775,23 @@ ${lot.statut==="Annule" ? "selected" : ""}>
             ${lot.poudre} g
             </div>
 
-            <div>
-            Colorant :
-            ${lot.colorant} g
-            </div>
+			<div>
+			Colorant :
+			${lot.colorant} g
+			</div>
+
+			${lot.colorant2 > 0 ?
+
+			`
+			<div>
+			Colorant 2 :
+			${lot.colorant2} g
+			</div>
+			`
+
+			:
+
+			""}
 
             <div>
             Retardataire :
@@ -2611,6 +3000,14 @@ function(index){
     )
     .value =
     lot.couleur;
+	
+	document
+	.getElementById(
+		"couleur2"
+	)
+	.value =
+
+	lot.couleur2 || "";
 
     document
     .getElementById(
@@ -2625,6 +3022,14 @@ function(index){
     )
     .value =
     lot.colorantPct;
+	
+	document
+	.getElementById(
+		"colorantPct2"
+	)
+	.value =
+
+	lot.colorantPct2 || 0;
 
     document
     .getElementById(
@@ -3773,8 +4178,10 @@ function renderMouvements(){
                 </td>
 
                 <td style="border:1px solid #ccc;padding:8px;">
-                ${mouvement.quantite} g
-                </td>
+				${Number(
+					mouvement.quantite || 0
+				).toFixed(1)} g
+				</td>
 
                 <td style="border:1px solid #ccc;padding:8px;">
                 ${mouvement.commentaire || ""}
@@ -4223,18 +4630,134 @@ function importerDonnees(event){
    STATISTIQUES RAPIDES
 ===================================================== */
 
-function calculerStatistiques(){
+function calculerStatistiques(
+    periode = "jour"
+){
 
-const lots =
+const maintenant =
+new Date();
 
+let lots =
 getLots().filter(
-
-    lot =>
-
-    lot.statut !==
-    "Annule"
-
+ lot =>
+ lot.statut !==
+ "Annule"
 );
+
+if(
+    periode !== "all"
+){
+
+    lots = lots.filter(
+        lot=>{
+
+            const dateLot =
+            new Date(
+                lot.dateIso
+            );
+
+            if(
+                !lot.dateIso
+                ||
+                isNaN(
+                    dateLot
+                )
+            ){
+                return false;
+            }
+
+            if(
+                periode === "jour"
+            ){
+
+                return (
+
+                    dateLot
+                    .toDateString()
+
+                    ===
+
+                    maintenant
+                    .toDateString()
+
+                );
+
+            }
+
+            if(
+                periode === "7j"
+            ){
+
+                return (
+
+                    maintenant -
+                    dateLot
+
+                )
+
+                <=
+
+                7
+                *
+                24
+                *
+                60
+                *
+                60
+                *
+                1000;
+
+            }
+
+            if(
+                periode === "30j"
+            ){
+
+                return (
+
+                    maintenant -
+                    dateLot
+
+                )
+
+                <=
+
+                30
+                *
+                24
+                *
+                60
+                *
+                60
+                *
+                1000;
+
+            }
+
+            if(
+                periode === "annee"
+            ){
+
+                return (
+
+                    dateLot
+                    .getFullYear()
+
+                    ===
+
+                    maintenant
+                    .getFullYear()
+
+                );
+
+            }
+
+            return true;
+
+        }
+    );
+
+}
 
 const nbLotsAnnules =
 
@@ -4399,8 +4922,18 @@ function afficherStatsSauvegarde(){
 
     }
 
-    const stats =
-    calculerStatistiques();
+	const periode =
+
+	document
+	.getElementById(
+		"statsPeriode"
+	)
+	?.value || "jour";
+
+	const stats =
+	calculerStatistiques(
+		periode
+	);
 
     bloc.innerHTML =
 
@@ -4410,6 +4943,33 @@ function afficherStatsSauvegarde(){
         <h3>
         Statistiques de production
         </h3>
+		
+		<select
+		id="statsPeriode">
+
+			<option value="jour">
+			Aujourd'hui
+			</option>
+
+			<option value="7j">
+			7 derniers jours
+			</option>
+
+			<option value="30j">
+			30 derniers jours
+			</option>
+
+			<option value="annee">
+			Année en cours
+			</option>
+
+			<option value="all">
+			Depuis toujours
+			</option>
+
+		</select>
+
+		<br><br>
 
         <div>
         Lots produits :
@@ -4461,6 +5021,22 @@ function afficherStatsSauvegarde(){
 
     </div>
     `;
+	
+	document
+	.getElementById(
+		"statsPeriode"
+	)
+	.value =
+	periode;
+
+	document
+	.getElementById(
+		"statsPeriode"
+	)
+	.addEventListener(
+		"change",
+		afficherStatsSauvegarde
+	);
 
 }
 
@@ -4491,6 +5067,8 @@ renderHistorique();
 afficherStatsSauvegarde();
 
 remplirListeColorants();
+
+renderRecettes();
 
 console.log(
     "Jesmonite V4 prêt"
@@ -4742,6 +5320,25 @@ function(index){
             lot.colorant;
 
         }
+		
+		const colorant2 =
+
+		colorants.find(
+			c =>
+			c.nom ===
+			lot.couleur2
+		);
+
+		if(
+			colorant2
+			&&
+			lot.colorant2 > 0
+		){
+
+			colorant2.stock +=
+			lot.colorant2;
+
+		}
 
 		mouvements.unshift({
 
@@ -4829,6 +5426,33 @@ function(index){
 			});
 
 		}
+		
+		if(
+			lot.couleur2
+			&&
+			lot.colorant2 > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Annulation",
+
+				article:
+				lot.couleur2,
+
+				quantite:
+				lot.colorant2,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
 
     }
 
@@ -4869,6 +5493,25 @@ function(index){
             lot.colorant;
 
         }
+		
+		const colorant2 =
+
+		colorants.find(
+			c =>
+			c.nom ===
+			lot.couleur2
+		);
+
+		if(
+			colorant2
+			&&
+			lot.colorant2 > 0
+		){
+
+			colorant2.stock -=
+			lot.colorant2;
+
+		}
 
 		mouvements.unshift({
 
@@ -4945,6 +5588,33 @@ function(index){
 
 				quantite:
 				-lot.colorant,
+
+				date:
+				new Date()
+				.toLocaleString(),
+
+				commentaire:
+				lot.lot
+
+			});
+
+		}
+		
+		if(
+			lot.couleur2
+			&&
+			lot.colorant2 > 0
+		){
+
+			mouvements.unshift({
+
+				type:"Production",
+
+				article:
+				lot.couleur2,
+
+				quantite:
+				-lot.colorant2,
 
 				date:
 				new Date()
@@ -5508,6 +6178,18 @@ function(cle,libelle){
 
     const qte =
     Number(quantite);
+	
+	const commentaire =
+
+	prompt(
+
+		"Commentaire",
+
+		"Réception"
+
+	)
+
+	|| "Réception";
 
     if(
         qte <= 0
@@ -5531,7 +6213,8 @@ function(cle,libelle){
         new Date()
         .toLocaleString(),
 
-        commentaire:"Réception"
+        commentaire:
+		commentaire
 
     });
 
@@ -5565,6 +6248,18 @@ function(index){
 
     const qte =
     Number(quantite);
+	
+	const commentaire =
+
+	prompt(
+
+		"Commentaire",
+
+		"Réception"
+
+	)
+
+	|| "Réception";
 
     if(
         qte <= 0
@@ -5590,7 +6285,8 @@ function(index){
         new Date()
         .toLocaleString(),
 
-        commentaire:"Réception"
+        commentaire:
+		commentaire
 
     });
 
@@ -5633,6 +6329,18 @@ Stock réel constaté :`,
 
     const ecart =
     reel - stockActuel;
+	
+	const commentaire =
+
+	prompt(
+
+		"Commentaire",
+
+		"Inventaire"
+
+	)
+
+	|| "Inventaire";
 
     stocks[cle].stock =
     reel;
@@ -5651,8 +6359,8 @@ Stock réel constaté :`,
         new Date()
         .toLocaleString(),
 
-        commentaire:
-        "Inventaire"
+		commentaire:
+		commentaire
 
     });
 
@@ -5702,6 +6410,18 @@ Stock réel constaté :`,
 
     const ecart =
     reel - stockActuel;
+	
+	const commentaire =
+
+	prompt(
+
+		"Commentaire",
+
+		"Inventaire"
+
+	)
+
+	|| "Inventaire";
 
     colorant.stock =
     reel;
@@ -5722,8 +6442,8 @@ Stock réel constaté :`,
         new Date()
         .toLocaleString(),
 
-        commentaire:
-        "Inventaire"
+		commentaire:
+		commentaire
 
     });
 
