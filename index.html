@@ -250,7 +250,7 @@ class="page active">
 Paramètres de fabrication
 </h2>
 
-<div class="grid-2">
+<div>
 
 <div>
 
@@ -266,60 +266,82 @@ value="4.5">
 
 </div>
 
+</div>
+
+<br>
+
 <div>
+
 <label>
-Colorant
+Colorant 1
 </label>
+
+<div class="grid-2">
+
+<div>
+
 <select
 id="couleur">
 </select>
+
 </div>
 
-<div>
+<div style="display:flex;align-items:center;gap:5px;">
+
+<input
+id="colorantPct"
+type="number"
+step="0.1"
+value="1"
+style="width:70px;">
+
+<span>%</span>
+
+</div>
+
+</div>
+
+<div style="margin-top:10px;">
+
 <label>
 Colorant 2
 </label>
+
+<div class="grid-2">
+
+<div>
+
 <select
 id="couleur2">
-
 <option value="">
 Aucun
 </option>
-
 </select>
+
+</div>
+
+<div style="display:flex;align-items:center;gap:5px;">
+
+<input
+id="colorantPct2"
+type="number"
+step="0.01"
+value="0"
+style="width:70px;">
+
+<span>%</span>
+
+</div>
+
+</div>
+
 </div>
 
 </div>
 
 <br>
 
-<div class="grid-2">
-
 <div>
-
-<label>
-Colorant (%)
-</label>
-
-<input
-id="colorantPct"
-type="number"
-step="0.1"
-value="1">
-
-<br><br>
-
-<label>
-Colorant 2 (%)
-</label>
-
-<input
-id="colorantPct2"
-type="number"
-step="0.01"
-value="0">
-
-<br><br>
 
 <h3>
 📚 Recettes atelier
@@ -329,9 +351,7 @@ value="0">
 id="recettesContainer">
 </div>
 
-</div>
-
-<div>
+<br>
 
 <label>
 Retardataire (%)
@@ -348,20 +368,14 @@ value="0.8">
 <button
 class="action-btn"
 id="btnRetAvec">
-
 Avec
-
 </button>
 
 <button
 class="action-btn"
 id="btnRetSans">
-
 Sans
-
 </button>
-
-</div>
 
 </div>
 
@@ -1037,6 +1051,10 @@ let productionValidee = false;
 
 let dernierLotValide = "";
 
+let stockInsuffisant = false;
+
+let messageStockInsuffisant = "";
+
 function saveMouvements(){
 
     localStorage.setItem(
@@ -1688,6 +1706,39 @@ function updateEtatProduction(){
         return;
     }
 
+	if(
+		stockInsuffisant
+	){
+
+		resultat.style.background =
+		"#fee2e2";
+
+		resultat.style.border =
+		"2px solid #dc2626";
+
+		document
+		.getElementById(
+			"productionStatus"
+		)
+		.innerHTML =
+
+		`
+		⚠ Stock insuffisant
+		<br><br>
+		<div style="
+		margin-top:8px;
+		white-space:pre-line;
+		text-align:left;
+		line-height:1.4;
+		">
+		${messageStockInsuffisant.trim()}
+		</div>
+		`;
+
+		return;
+
+	}
+
     if(
         productionValidee
     ){
@@ -1734,8 +1785,12 @@ function updateEtatProduction(){
 function calculer(){
 
 	productionValidee = false;
-	
+
 	dernierLotValide = "";
+
+	stockInsuffisant = false;
+
+	messageStockInsuffisant = "";
 
 	updateEtatProduction();
 
@@ -1921,6 +1976,137 @@ if(!ref){
         )
         .toFixed(1)
     );
+	
+	if(
+		stocks.liquide.stock
+		<
+		liquide
+	){
+
+		stockInsuffisant = true;
+
+		messageStockInsuffisant +=
+
+		`• Liquide AC100
+		  ${Math.round(stocks.liquide.stock)} g disponibles / ${liquide} g requis
+
+		`;
+
+	}
+	
+	if(
+		stocks.poudre.stock
+		<
+		poudre
+	){
+
+		stockInsuffisant = true;
+
+		messageStockInsuffisant +=
+
+		`• Poudre AC100
+		  ${Math.round(stocks.poudre.stock)} g disponibles / ${poudre} g requis
+
+		`;
+
+	}
+	
+	if(
+		retardataire > 0
+		&&
+		stocks.retardataire.stock
+		<
+		retardataire
+	){
+
+		stockInsuffisant = true;
+
+		messageStockInsuffisant +=
+
+		`• Retardataire
+		  ${stocks.retardataire.stock} g disponibles / ${retardataire} g requis
+
+		`;
+
+	}
+	
+	const couleurChoisie =
+
+	document
+	.getElementById(
+		"couleur"
+	)
+	.value;
+
+	if(
+		couleurChoisie
+	){
+
+		const c1 =
+
+		colorants.find(
+			c =>
+			c.nom ===
+			couleurChoisie
+		);
+
+		if(
+			c1
+			&&
+			c1.stock < colorant
+		){
+
+			stockInsuffisant = true;
+
+			messageStockInsuffisant +=
+
+			`• ${couleurChoisie}
+			  ${Number(c1.stock).toFixed(1)} g disponibles / ${colorant} g requis
+
+			`;
+
+		}
+
+	}
+	
+	const couleurChoisie2 =
+
+	document
+	.getElementById(
+		"couleur2"
+	)
+	.value;
+
+	if(
+		couleurChoisie2
+	){
+
+		const c2 =
+
+		colorants.find(
+			c =>
+			c.nom ===
+			couleurChoisie2
+		);
+
+		if(
+			c2
+			&&
+			c2.stock < colorant2
+		){
+
+			stockInsuffisant = true;
+
+			messageStockInsuffisant +=
+
+			`• ${couleurChoisie2}
+			  ${Number(c2.stock).toFixed(1)} g disponibles / ${colorant2} g requis
+
+			`;
+
+		}
+
+	}
 
     document
     .getElementById(
@@ -1970,6 +2156,8 @@ if(!ref){
     )
     .textContent =
     retardataire;
+	
+	updateEtatProduction();
 
 }
 
@@ -4848,23 +5036,20 @@ getLots().filter(
 
 ),
 
-        colorantTotal :
-
-       Number(
-
-    lots.reduce(
-
-        (total, lot)=>
-
-            total +
-            Number(
-                lot.colorant || 0
-            ),
-
-        0
-
-    ).toFixed(1)
-
+colorantTotal :
+Number(
+ lots.reduce(
+ (total, lot)=>
+ total +
+ Number(
+	 lot.colorant || 0
+ )
+ +
+ Number(
+	 lot.colorant2 || 0
+ ),
+ 0
+ ).toFixed(1)
 ),
 
 retardataireTotal :
@@ -5086,35 +5271,53 @@ function exporterExcel(){
 
     const historique = lots.map(lot => ({
 
-		Lot: lot.lot,
+	 Lot: lot.lot,
 
-		Date: lot.date,
+	 Date: lot.date,
 
-		DateIso:
-		lot.dateIso || "",
+	 DateIso:
+	 lot.dateIso || "",
 
-		Couleur: lot.couleur,
+	 Couleur:
+	 lot.couleur,
 
+	 Couleur2:
+	 lot.couleur2 || "",
 
-		Statut:
-		lot.statut || "Produit",
+	 Statut:
+	 lot.statut || "Produit",
 
-        Pieces: lot.pieces,
+	 Pieces:
+	 lot.pieces,
 
-        Volume_ml: lot.volume,
+	 Volume_ml:
+	 lot.volume,
 
-        Liquide_g: lot.liquide,
+	 Liquide_g:
+	 lot.liquide,
 
-        Poudre_g: lot.poudre,
+	 Poudre_g:
+	 lot.poudre,
 
-        Colorant_g: lot.colorant,
+	 Colorant1_g:
+	 lot.colorant,
 
-        Retardataire_g: lot.retardataire,
+	 Colorant2_g:
+	 lot.colorant2 || 0,
 
-        Commentaire:
-        lot.commentaire || ""
+	 ColorantPct1:
+	 lot.colorantPct,
 
-    }));
+	 ColorantPct2:
+	 lot.colorantPct2 || 0,
+
+	 Retardataire_g:
+	 lot.retardataire,
+
+	 Commentaire:
+	 lot.commentaire || ""
+
+	}));
 
     const wsHistorique =
     XLSX.utils.json_to_sheet(
