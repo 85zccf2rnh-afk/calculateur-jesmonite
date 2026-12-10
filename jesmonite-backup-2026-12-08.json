@@ -1,0 +1,3210 @@
+{
+  "version": "V5.3",
+  "dateExport": "08/12/2026 23:40:16",
+  "references": [
+    {
+      "nom": "Baleine",
+      "volume": 105,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Barque",
+      "volume": 133,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Biberon",
+      "volume": 180,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Bonhomme De Neige",
+      "volume": 295,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Carrousel GD",
+      "volume": 402,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Carrousel PT",
+      "volume": 242,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Flocon PT",
+      "volume": 160,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Hiver GD",
+      "volume": 348,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Hiver PT",
+      "volume": 212,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Houx GD",
+      "volume": 350,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Houx PT",
+      "volume": 158,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Bulot",
+      "volume": 80,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Cadeau",
+      "volume": 352,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Manège GD",
+      "volume": 357,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Manège PT",
+      "volume": 254,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Cathédrale",
+      "volume": 326,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Champignon",
+      "volume": 257,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Chandelle Nœud",
+      "volume": 92,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Chausson danse",
+      "volume": 390,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Cheminé",
+      "volume": 234,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Citrouille",
+      "volume": 287,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Citrouille magique",
+      "volume": 299,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Citrouille plate",
+      "volume": 442,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Cloche",
+      "volume": 153,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Combi",
+      "volume": 275,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Coquillage",
+      "volume": 240,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Coquillage escargot",
+      "volume": 230,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Escargot",
+      "volume": 392,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Fantôme GD",
+      "volume": 395,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Fantôme PT",
+      "volume": 235,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Fleur GD",
+      "volume": 405,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Fleur PT",
+      "volume": 210,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Gland GD",
+      "volume": 315,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Gland PT",
+      "volume": 175,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Gnome",
+      "volume": 256,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Lapin GD",
+      "volume": 408,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Lapin PT",
+      "volume": 217,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Lotus",
+      "volume": 95,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Maison pain d'épice",
+      "volume": 324,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Nœud",
+      "volume": 95,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Œuf",
+      "volume": 120,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Œuf Lapin",
+      "volume": 215,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Phare",
+      "volume": 176,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau D11",
+      "volume": 76,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau D25",
+      "volume": 330,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau nuage",
+      "volume": 420,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau oval PT",
+      "volume": 170,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau ovale GD",
+      "volume": 270,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau roue de l'année",
+      "volume": 95,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Galette Des Rois",
+      "volume": 276,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Noël Casse-Nois.",
+      "volume": 234,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Noël Cheminée",
+      "volume": 235,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Noël Enneigé",
+      "volume": 228,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Noël Pain d'épice",
+      "volume": 240,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Noël Père-Noël",
+      "volume": 215,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Potimarron",
+      "volume": 367,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Plateau Rondin",
+      "volume": 88,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Rose GD",
+      "volume": 325,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Rose PT",
+      "volume": 170,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Sapin Noël",
+      "volume": 310,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Sapriochka",
+      "volume": 500,
+      "nbPieces": 4
+    },
+    {
+      "nom": "Support œuf",
+      "volume": 220,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Tonneau",
+      "volume": 225,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Tortue",
+      "volume": 280,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Visage",
+      "volume": 160,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Voiture Coccinelle",
+      "volume": 532,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Voiture Noël",
+      "volume": 362,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Brûleur",
+      "volume": 300,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Diffuseur Marbré",
+      "volume": 230,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Coquillage",
+      "volume": 150,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Pot standard GD",
+      "volume": 264,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot standard PT",
+      "volume": 108,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot perso GD - P&P",
+      "volume": 275,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Chouette",
+      "volume": 384,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Boule Carrousel PT - Couvercle",
+      "volume": 104,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Boule Carrousel PT - Pot",
+      "volume": 138,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Traîneau",
+      "volume": 84,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Bouteille",
+      "volume": 180,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Sapriochka Partie 1/4 (Base)",
+      "volume": 223,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Sapriochka Partie 2/4",
+      "volume": 127,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Sapriochka Partie 3/4",
+      "volume": 86,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Sapriochka Partie 4/4 (Pointe)",
+      "volume": 64,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Ballon Foot (Pot)",
+      "volume": 51,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Ballon Foot (Couvercle)",
+      "volume": 43,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Ballon Foot",
+      "volume": 94,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Standard Jarre PT",
+      "volume": 116,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot Standard Jarre PT (Pot)",
+      "volume": 100,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Pot Standard Jarre PT (Couvercle Logo)",
+      "volume": 16,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Ballon Rugby",
+      "volume": 100,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Choixpeau (Pot)",
+      "volume": 100,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Choixpeau (Couvercle)",
+      "volume": 117,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Choixpeau",
+      "volume": 217,
+      "nbPieces": 2
+    },
+    {
+      "nom": "Pot standard PT (Pot)",
+      "volume": 76,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Pot standard PT (couvercle)",
+      "volume": 32,
+      "nbPieces": 1
+    },
+    {
+      "nom": "Boule Flocon GD",
+      "volume": 364,
+      "nbPieces": 2
+    }
+  ],
+  "colorants": [
+    {
+      "nom": "Blanc",
+      "stock": 341.2000000000001,
+      "stockMini": 200
+    },
+    {
+      "nom": "Terracotta",
+      "stock": 2254.5999999999995,
+      "stockMini": 200
+    },
+    {
+      "nom": "Jaune Oxydé",
+      "stock": 766.3,
+      "stockMini": 200
+    },
+    {
+      "nom": "Jaune",
+      "stock": 137,
+      "stockMini": 100
+    },
+    {
+      "nom": "Rouge",
+      "stock": 1554,
+      "stockMini": 100
+    },
+    {
+      "nom": "Vert",
+      "stock": 653.8,
+      "stockMini": 100
+    },
+    {
+      "nom": "Bleu",
+      "stock": 1047.4,
+      "stockMini": 100
+    },
+    {
+      "nom": "Noir",
+      "stock": 872.8,
+      "stockMini": 100
+    },
+    {
+      "nom": "Rose",
+      "stock": 312,
+      "stockMini": 100
+    },
+    {
+      "nom": "Violet",
+      "stock": 1127.6,
+      "stockMini": 200
+    },
+    {
+      "nom": "Beige",
+      "stock": 1088.0999999999995,
+      "stockMini": 200
+    },
+    {
+      "nom": "Mauve",
+      "stock": 125,
+      "stockMini": 100
+    },
+    {
+      "nom": "Orange",
+      "stock": 193.4,
+      "stockMini": 100
+    },
+    {
+      "nom": "Orange Red",
+      "stock": 141,
+      "stockMini": 100
+    },
+    {
+      "nom": "Rouge Oxydé",
+      "stock": 185,
+      "stockMini": 100
+    }
+  ],
+  "stocks": {
+    "liquide": {
+      "stock": 13404,
+      "mini": 2000
+    },
+    "poudre": {
+      "stock": 15589,
+      "mini": 5000
+    },
+    "retardataire": {
+      "stock": 746.5000000000001,
+      "mini": 100
+    }
+  },
+  "mouvements": [
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -3.9,
+      "date": "08/12/2026 22:57:14",
+      "commentaire": "LOT-20261208-059"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -275,
+      "date": "08/12/2026 22:57:14",
+      "commentaire": "LOT-20261208-059"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -118,
+      "date": "08/12/2026 22:57:14",
+      "commentaire": "LOT-20261208-059"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Bleu",
+      "quantite": -2.599999999999909,
+      "date": "08/12/2026 19:20:34",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -8.4,
+      "date": "08/12/2026 19:07:08",
+      "commentaire": "LOT-20261208-058"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -368,
+      "date": "08/12/2026 19:07:08",
+      "commentaire": "LOT-20261208-058"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -157,
+      "date": "08/12/2026 19:07:08",
+      "commentaire": "LOT-20261208-058"
+    },
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -3.9,
+      "date": "08/12/2026 18:49:23",
+      "commentaire": "LOT-20261208-057"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -275,
+      "date": "08/12/2026 18:49:23",
+      "commentaire": "LOT-20261208-057"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -118,
+      "date": "08/12/2026 18:49:23",
+      "commentaire": "LOT-20261208-057"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -9.2,
+      "date": "08/12/2026 18:38:53",
+      "commentaire": "LOT-20261208-056"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -404,
+      "date": "08/12/2026 18:38:53",
+      "commentaire": "LOT-20261208-056"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -173,
+      "date": "08/12/2026 18:38:53",
+      "commentaire": "LOT-20261208-056"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Orange",
+      "quantite": -2.5999999999999943,
+      "date": "08/12/2026 18:31:57",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -8.4,
+      "date": "08/12/2026 18:31:05",
+      "commentaire": "LOT-20261208-055"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -368,
+      "date": "08/12/2026 18:31:05",
+      "commentaire": "LOT-20261208-055"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -157,
+      "date": "08/12/2026 18:31:05",
+      "commentaire": "LOT-20261208-055"
+    },
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -3.9,
+      "date": "08/12/2026 18:05:12",
+      "commentaire": "LOT-20261208-054"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -275,
+      "date": "08/12/2026 18:05:12",
+      "commentaire": "LOT-20261208-054"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -118,
+      "date": "08/12/2026 18:05:12",
+      "commentaire": "LOT-20261208-054"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -11.4,
+      "date": "08/12/2026 17:50:38",
+      "commentaire": "LOT-20261208-053"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -497,
+      "date": "08/12/2026 17:50:38",
+      "commentaire": "LOT-20261208-053"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -213,
+      "date": "08/12/2026 17:50:38",
+      "commentaire": "LOT-20261208-053"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Vert",
+      "quantite": -2.6000000000000227,
+      "date": "08/12/2026 17:42:07",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Noir",
+      "quantite": -0.7000000000000455,
+      "date": "08/12/2026 17:41:42",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -220,
+      "date": "08/12/2026 17:20:13",
+      "commentaire": "LOT-20261208-052"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -95,
+      "date": "08/12/2026 17:20:13",
+      "commentaire": "LOT-20261208-052"
+    },
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -3.9,
+      "date": "08/12/2026 17:11:50",
+      "commentaire": "LOT-20261208-051"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -275,
+      "date": "08/12/2026 17:11:50",
+      "commentaire": "LOT-20261208-051"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -118,
+      "date": "08/12/2026 17:11:50",
+      "commentaire": "LOT-20261208-051"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -20,
+      "date": "08/12/2026 16:33:59",
+      "commentaire": "LOT-20261208-050"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -875,
+      "date": "08/12/2026 16:33:59",
+      "commentaire": "LOT-20261208-050"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -374,
+      "date": "08/12/2026 16:33:59",
+      "commentaire": "LOT-20261208-050"
+    },
+    {
+      "type": "Production",
+      "article": "Noir",
+      "quantite": -1.8,
+      "date": "08/12/2026 16:08:30",
+      "commentaire": "LOT-20261208-049"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -122,
+      "date": "08/12/2026 16:08:30",
+      "commentaire": "LOT-20261208-049"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -53,
+      "date": "08/12/2026 16:08:30",
+      "commentaire": "LOT-20261208-049"
+    },
+    {
+      "type": "Production",
+      "article": "Terracotta",
+      "quantite": -2,
+      "date": "08/12/2026 15:46:43",
+      "commentaire": "LOT-20261208-048"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -142,
+      "date": "08/12/2026 15:46:43",
+      "commentaire": "LOT-20261208-048"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -62,
+      "date": "08/12/2026 15:46:43",
+      "commentaire": "LOT-20261208-048"
+    },
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -13.4,
+      "date": "08/12/2026 14:59:53",
+      "commentaire": "LOT-20261208-047"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -3.3,
+      "date": "08/12/2026 14:59:53",
+      "commentaire": "LOT-20261208-047"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -938,
+      "date": "08/12/2026 14:59:53",
+      "commentaire": "LOT-20261208-047"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -400,
+      "date": "08/12/2026 14:59:53",
+      "commentaire": "LOT-20261208-047"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -28.4,
+      "date": "08/12/2026 14:21:48",
+      "commentaire": "LOT-20261208-046"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -4.5,
+      "date": "08/12/2026 14:21:48",
+      "commentaire": "LOT-20261208-046"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -1244,
+      "date": "08/12/2026 14:21:48",
+      "commentaire": "LOT-20261208-046"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -530,
+      "date": "08/12/2026 14:21:48",
+      "commentaire": "LOT-20261208-046"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Vert",
+      "quantite": -2.6000000000000227,
+      "date": "08/12/2026 11:42:41",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Noir",
+      "quantite": -0.7000000000001592,
+      "date": "08/12/2026 11:42:13",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -220,
+      "date": "08/12/2026 11:28:11",
+      "commentaire": "LOT-20261208-045"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -95,
+      "date": "08/12/2026 11:28:11",
+      "commentaire": "LOT-20261208-045"
+    },
+    {
+      "type": "Production",
+      "article": "Beige",
+      "quantite": -3.9,
+      "date": "08/12/2026 11:11:06",
+      "commentaire": "LOT-20261208-044"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -275,
+      "date": "08/12/2026 11:11:06",
+      "commentaire": "LOT-20261208-044"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -118,
+      "date": "08/12/2026 11:11:06",
+      "commentaire": "LOT-20261208-044"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Violet",
+      "quantite": -0.5,
+      "date": "08/12/2026 10:08:25",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Blanc",
+      "quantite": -4.299999999999898,
+      "date": "08/12/2026 10:07:49",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -2.3,
+      "date": "08/12/2026 10:05:23",
+      "commentaire": "LOT-20261208-043"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -662,
+      "date": "08/12/2026 10:05:23",
+      "commentaire": "LOT-20261208-043"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -283,
+      "date": "08/12/2026 10:05:23",
+      "commentaire": "LOT-20261208-043"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -30.7,
+      "date": "08/12/2026 09:05:12",
+      "commentaire": "LOT-20261208-042"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -4.8,
+      "date": "08/12/2026 09:05:12",
+      "commentaire": "LOT-20261208-042"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -1347,
+      "date": "08/12/2026 09:05:12",
+      "commentaire": "LOT-20261208-042"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -574,
+      "date": "08/12/2026 09:05:12",
+      "commentaire": "LOT-20261208-042"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -10.8,
+      "date": "07/12/2026 21:24:56",
+      "commentaire": "LOT-20261207-041"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -471,
+      "date": "07/12/2026 21:24:56",
+      "commentaire": "LOT-20261207-041"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -201,
+      "date": "07/12/2026 21:24:56",
+      "commentaire": "LOT-20261207-041"
+    },
+    {
+      "type": "Production",
+      "article": "Violet",
+      "quantite": -8.9,
+      "date": "07/12/2026 20:49:09",
+      "commentaire": "LOT-20261207-040"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -2.2,
+      "date": "07/12/2026 20:49:09",
+      "commentaire": "LOT-20261207-040"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -623,
+      "date": "07/12/2026 20:49:09",
+      "commentaire": "LOT-20261207-040"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -266,
+      "date": "07/12/2026 20:49:09",
+      "commentaire": "LOT-20261207-040"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Poudre AC100",
+      "quantite": -332,
+      "date": "07/12/2026 20:43:58",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Noir",
+      "quantite": -1.8,
+      "date": "07/12/2026 20:29:45",
+      "commentaire": "LOT-20261207-039"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -122,
+      "date": "07/12/2026 20:29:45",
+      "commentaire": "LOT-20261207-039"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -53,
+      "date": "07/12/2026 20:29:45",
+      "commentaire": "LOT-20261207-039"
+    },
+    {
+      "type": "Production",
+      "article": "Terracotta",
+      "quantite": -3.8,
+      "date": "07/12/2026 20:10:40",
+      "commentaire": "LOT-20261207-038"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -265,
+      "date": "07/12/2026 20:10:40",
+      "commentaire": "LOT-20261207-038"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -114,
+      "date": "07/12/2026 20:10:40",
+      "commentaire": "LOT-20261207-038"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -10.8,
+      "date": "07/12/2026 19:51:47",
+      "commentaire": "LOT-20261207-037"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -471,
+      "date": "07/12/2026 19:51:47",
+      "commentaire": "LOT-20261207-037"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -201,
+      "date": "07/12/2026 19:51:47",
+      "commentaire": "LOT-20261207-037"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -10.8,
+      "date": "07/12/2026 18:39:37",
+      "commentaire": "LOT-20261207-036"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -471,
+      "date": "07/12/2026 18:39:37",
+      "commentaire": "LOT-20261207-036"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -201,
+      "date": "07/12/2026 18:39:37",
+      "commentaire": "LOT-20261207-036"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -13.6,
+      "date": "06/12/2026 17:11:17",
+      "commentaire": "LOT-20261206-035"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -594,
+      "date": "06/12/2026 17:11:17",
+      "commentaire": "LOT-20261206-035"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -253,
+      "date": "06/12/2026 17:11:17",
+      "commentaire": "LOT-20261206-035"
+    },
+    {
+      "type": "Production",
+      "article": "Noir",
+      "quantite": -1.8,
+      "date": "06/12/2026 16:45:07",
+      "commentaire": "LOT-20261206-034"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -122,
+      "date": "06/12/2026 16:45:07",
+      "commentaire": "LOT-20261206-034"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -53,
+      "date": "06/12/2026 16:45:07",
+      "commentaire": "LOT-20261206-034"
+    },
+    {
+      "type": "Production",
+      "article": "Terracotta",
+      "quantite": -2,
+      "date": "06/12/2026 16:37:14",
+      "commentaire": "LOT-20261206-033"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -142,
+      "date": "06/12/2026 16:37:14",
+      "commentaire": "LOT-20261206-033"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -62,
+      "date": "06/12/2026 16:37:14",
+      "commentaire": "LOT-20261206-033"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -31.2,
+      "date": "06/12/2026 15:27:30",
+      "commentaire": "LOT-20261206-032"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -4.9,
+      "date": "06/12/2026 15:27:30",
+      "commentaire": "LOT-20261206-032"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -1369,
+      "date": "06/12/2026 15:27:30",
+      "commentaire": "LOT-20261206-032"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -584,
+      "date": "06/12/2026 15:27:30",
+      "commentaire": "LOT-20261206-032"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -314,
+      "date": "06/12/2026 15:09:51",
+      "commentaire": "LOT-20261206-031"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -134,
+      "date": "06/12/2026 15:09:51",
+      "commentaire": "LOT-20261206-031"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Rouge Oxydé",
+      "quantite": 185,
+      "date": "04/12/2026 20:21:33",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Orange",
+      "quantite": 104,
+      "date": "04/12/2026 20:19:54",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Jaune",
+      "quantite": 71,
+      "date": "04/12/2026 20:19:30",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Violet",
+      "quantite": 896,
+      "date": "04/12/2026 20:18:05",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Beige",
+      "quantite": 1000,
+      "date": "04/12/2026 20:16:56",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -11.2,
+      "date": "01/12/2026 10:31:21",
+      "commentaire": "LOT-20261201-030"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -1.8,
+      "date": "01/12/2026 10:31:21",
+      "commentaire": "LOT-20261201-030"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -489,
+      "date": "01/12/2026 10:31:21",
+      "commentaire": "LOT-20261201-030"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -209,
+      "date": "01/12/2026 10:31:21",
+      "commentaire": "LOT-20261201-030"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Liquide AC100",
+      "quantite": 47,
+      "date": "30/11/2026 21:36:29",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Jaune Oxydé",
+      "quantite": -19.7,
+      "date": "30/11/2026 21:00:49",
+      "commentaire": "LOT-20261130-029"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -4.9,
+      "date": "30/11/2026 21:00:49",
+      "commentaire": "LOT-20261130-029"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -1380,
+      "date": "30/11/2026 21:00:49",
+      "commentaire": "LOT-20261130-029"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -588,
+      "date": "30/11/2026 21:00:49",
+      "commentaire": "LOT-20261130-029"
+    },
+    {
+      "type": "Production",
+      "article": "Terracotta",
+      "quantite": -1.8,
+      "date": "30/11/2026 20:42:46",
+      "commentaire": "LOT-20261130-028"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -122,
+      "date": "30/11/2026 20:42:46",
+      "commentaire": "LOT-20261130-028"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -53,
+      "date": "30/11/2026 20:42:46",
+      "commentaire": "LOT-20261130-028"
+    },
+    {
+      "type": "Réception",
+      "article": "Blanc",
+      "quantite": 400,
+      "date": "30/11/2026 20:14:19",
+      "commentaire": "Réception"
+    },
+    {
+      "type": "Réception",
+      "article": "Poudre AC100",
+      "quantite": 25000,
+      "date": "30/11/2026 20:14:02",
+      "commentaire": "Réception"
+    },
+    {
+      "type": "Réception",
+      "article": "Liquide AC100",
+      "quantite": 20000,
+      "date": "30/11/2026 20:13:50",
+      "commentaire": "Réception"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -29.1,
+      "date": "30/11/2026 19:31:29",
+      "commentaire": "LOT-20261130-027"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -4.6,
+      "date": "30/11/2026 19:31:29",
+      "commentaire": "LOT-20261130-027"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -1275,
+      "date": "30/11/2026 19:31:29",
+      "commentaire": "LOT-20261130-027"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -543,
+      "date": "30/11/2026 19:31:29",
+      "commentaire": "LOT-20261130-027"
+    },
+    {
+      "type": "Production",
+      "article": "Noir",
+      "quantite": -5.4,
+      "date": "30/11/2026 19:07:22",
+      "commentaire": "LOT-20261130-026"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -378,
+      "date": "30/11/2026 19:07:22",
+      "commentaire": "LOT-20261130-026"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -162,
+      "date": "30/11/2026 19:07:22",
+      "commentaire": "LOT-20261130-026"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Liquide AC100",
+      "quantite": 58,
+      "date": "27/11/2026 20:35:40",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Blanc",
+      "quantite": -20.5,
+      "date": "27/11/2026 20:04:48",
+      "commentaire": "LOT-20261127-025"
+    },
+    {
+      "type": "Production",
+      "article": "Retardataire",
+      "quantite": -3.2,
+      "date": "27/11/2026 20:04:48",
+      "commentaire": "LOT-20261127-025"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -898,
+      "date": "27/11/2026 20:04:48",
+      "commentaire": "LOT-20261127-025"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -383,
+      "date": "27/11/2026 20:04:48",
+      "commentaire": "LOT-20261127-025"
+    },
+    {
+      "type": "Production",
+      "article": "Jaune Oxydé",
+      "quantite": -2,
+      "date": "27/11/2026 19:35:41",
+      "commentaire": "LOT-20261127-024"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -142,
+      "date": "27/11/2026 19:35:41",
+      "commentaire": "LOT-20261127-024"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -62,
+      "date": "27/11/2026 19:35:41",
+      "commentaire": "LOT-20261127-024"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Blanc",
+      "quantite": 200,
+      "date": "27/11/2026 19:34:05",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Orange Red",
+      "quantite": 141,
+      "date": "27/11/2026 19:33:46",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Orange",
+      "quantite": 92,
+      "date": "27/11/2026 19:33:25",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Mauve",
+      "quantite": 125,
+      "date": "27/11/2026 19:32:51",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Beige",
+      "quantite": 121,
+      "date": "27/11/2026 19:31:39",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Violet",
+      "quantite": 241,
+      "date": "27/11/2026 19:28:42",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Rose",
+      "quantite": 312,
+      "date": "27/11/2026 19:27:15",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Noir",
+      "quantite": 885,
+      "date": "27/11/2026 19:24:42",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Bleu",
+      "quantite": 1050,
+      "date": "27/11/2026 19:23:59",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Vert",
+      "quantite": 659,
+      "date": "27/11/2026 19:22:17",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Rouge",
+      "quantite": 1554,
+      "date": "27/11/2026 19:20:04",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Terracotta",
+      "quantite": 200,
+      "date": "27/11/2026 19:18:27",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Jaune",
+      "quantite": 66,
+      "date": "27/11/2026 19:16:23",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Jaune Oxydé",
+      "quantite": 788,
+      "date": "27/11/2026 19:15:33",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Production",
+      "article": "Terracotta",
+      "quantite": -1.8,
+      "date": "27/11/2026 18:42:16",
+      "commentaire": "LOT-20261127-023"
+    },
+    {
+      "type": "Production",
+      "article": "Poudre AC100",
+      "quantite": -122,
+      "date": "27/11/2026 18:42:16",
+      "commentaire": "LOT-20261127-023"
+    },
+    {
+      "type": "Production",
+      "article": "Liquide AC100",
+      "quantite": -53,
+      "date": "27/11/2026 18:42:16",
+      "commentaire": "LOT-20261127-023"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Retardataire",
+      "quantite": 783,
+      "date": "27/11/2026 18:38:46",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Liquide AC100",
+      "quantite": 1230,
+      "date": "27/11/2026 18:36:06",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Poudre AC100",
+      "quantite": 9473,
+      "date": "27/11/2026 18:29:22",
+      "commentaire": "Inventaire"
+    },
+    {
+      "type": "Ajustement",
+      "article": "Terracotta",
+      "quantite": 2066,
+      "date": "27/11/2026 18:26:53",
+      "commentaire": "Inventaire"
+    }
+  ],
+  "lots": [
+    {
+      "lot": "LOT-20261208-059",
+      "date": "08/12/2026 22:57:14",
+      "dateIso": "2026-12-08T21:57:14.786Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 225,
+      "liquide": 118,
+      "poudre": 275,
+      "colorant": 3.9,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-058",
+      "date": "08/12/2026 19:07:08",
+      "dateIso": "2026-12-08T18:07:08.031Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 8.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couleur marbré bleu : 2,6g",
+      "dateCommentaire": "08/12/2026 19:20:05"
+    },
+    {
+      "lot": "LOT-20261208-057",
+      "date": "08/12/2026 18:49:23",
+      "dateIso": "2026-12-08T17:49:23.457Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 225,
+      "liquide": 118,
+      "poudre": 275,
+      "colorant": 3.9,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-056",
+      "date": "08/12/2026 18:38:53",
+      "dateIso": "2026-12-08T17:38:53.510Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 330,
+      "liquide": 173,
+      "poudre": 404,
+      "colorant": 9.2,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Plateau D25",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-055",
+      "date": "08/12/2026 18:31:05",
+      "dateIso": "2026-12-08T17:31:05.541Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 8.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couleur marbré Orange : 2,6g",
+      "dateCommentaire": "08/12/2026 18:31:32"
+    },
+    {
+      "lot": "LOT-20261208-054",
+      "date": "08/12/2026 18:05:12",
+      "dateIso": "2026-12-08T17:05:12.218Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 225,
+      "liquide": 118,
+      "poudre": 275,
+      "colorant": 3.9,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-053",
+      "date": "08/12/2026 17:50:38",
+      "dateIso": "2026-12-08T16:50:38.007Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 406,
+      "liquide": 213,
+      "poudre": 497,
+      "colorant": 11.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Plateau D25",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot standard PT (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-052",
+      "date": "08/12/2026 17:20:13",
+      "dateIso": "2026-12-08T16:20:13.554Z",
+      "couleur": "",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 180,
+      "liquide": 95,
+      "poudre": 220,
+      "colorant": 3.1,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couleur Vert Bouteille :\n0,2% de Noir = 0,63g\n0,8% de Vert = 2,52g",
+      "dateCommentaire": "08/12/2026 17:20:26"
+    },
+    {
+      "lot": "LOT-20261208-051",
+      "date": "08/12/2026 17:11:50",
+      "dateIso": "2026-12-08T16:11:50.454Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 225,
+      "liquide": 118,
+      "poudre": 275,
+      "colorant": 3.9,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-050",
+      "date": "08/12/2026 16:33:59",
+      "dateIso": "2026-12-08T15:33:59.360Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 3,
+      "volume": 714,
+      "liquide": 374,
+      "poudre": 875,
+      "colorant": 20,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Plateau D25",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-049",
+      "date": "08/12/2026 16:08:30",
+      "dateIso": "2026-12-08T15:08:30.584Z",
+      "couleur": "Noir",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 100,
+      "liquide": 53,
+      "poudre": 122,
+      "colorant": 1.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-048",
+      "date": "08/12/2026 15:46:43",
+      "dateIso": "2026-12-08T14:46:43.034Z",
+      "couleur": "Terracotta",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 117,
+      "liquide": 62,
+      "poudre": 142,
+      "colorant": 2,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Couvercle)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-047",
+      "date": "08/12/2026 14:59:53",
+      "dateIso": "2026-12-08T13:59:53.491Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0.8,
+      "pieces": 11,
+      "volume": 765,
+      "liquide": 400,
+      "poudre": 938,
+      "colorant": 13.4,
+      "retardataire": 3.3,
+      "references": [
+        {
+          "reference": "Pot standard PT",
+          "quantite": 5
+        },
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-046",
+      "date": "08/12/2026 14:21:48",
+      "dateIso": "2026-12-08T13:21:48.223Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 4,
+      "volume": 1014,
+      "liquide": 530,
+      "poudre": 1244,
+      "colorant": 28.4,
+      "retardataire": 4.5,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Plateau D25",
+          "quantite": 1
+        },
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-045",
+      "date": "08/12/2026 11:28:11",
+      "dateIso": "2026-12-08T10:28:11.600Z",
+      "couleur": "",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 180,
+      "liquide": 95,
+      "poudre": 220,
+      "colorant": 3.1,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couleur Vert Bouteille :\n0,2% de Noir = 0,63g\n0,8% de Vert = 2,52g",
+      "dateCommentaire": "08/12/2026 11:29:20"
+    },
+    {
+      "lot": "LOT-20261208-044",
+      "date": "08/12/2026 11:11:06",
+      "dateIso": "2026-12-08T10:11:06.081Z",
+      "couleur": "Beige",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 225,
+      "liquide": 118,
+      "poudre": 275,
+      "colorant": 3.9,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Tonneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261208-043",
+      "date": "08/12/2026 10:05:23",
+      "dateIso": "2026-12-08T09:05:23.047Z",
+      "couleur": "",
+      "majoration": 4.5,
+      "colorantPct": 0.5,
+      "retardatairePct": 0.8,
+      "pieces": 10,
+      "volume": 540,
+      "liquide": 283,
+      "poudre": 662,
+      "colorant": 4.7,
+      "retardataire": 2.3,
+      "references": [
+        {
+          "reference": "Pot standard PT",
+          "quantite": 5
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couleur Lilas :\n0,45% Blanc = 4,25g\n0,05% Violet = 0,47g",
+      "dateCommentaire": "08/12/2026 10:06:55"
+    },
+    {
+      "lot": "LOT-20261208-042",
+      "date": "08/12/2026 09:05:12",
+      "dateIso": "2026-12-08T08:05:12.486Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 6,
+      "volume": 1098,
+      "liquide": 574,
+      "poudre": 1347,
+      "colorant": 30.7,
+      "retardataire": 4.8,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Flocon GD",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Houx GD",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "+ 1 ballon de foot (pot) en raclant",
+      "dateCommentaire": "08/12/2026 09:41:28"
+    },
+    {
+      "lot": "LOT-20261207-041",
+      "date": "07/12/2026 21:24:56",
+      "dateIso": "2026-12-07T20:24:56.266Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 384,
+      "liquide": 201,
+      "poudre": 471,
+      "colorant": 10.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261207-040",
+      "date": "07/12/2026 20:49:09",
+      "dateIso": "2026-12-07T19:49:09.876Z",
+      "couleur": "Violet",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0.8,
+      "pieces": 9,
+      "volume": 508,
+      "liquide": 266,
+      "poudre": 623,
+      "colorant": 8.9,
+      "retardataire": 2.2,
+      "references": [
+        {
+          "reference": "Pot standard PT (Pot)",
+          "quantite": 5
+        },
+        {
+          "reference": "Pot standard PT (couvercle)",
+          "quantite": 4
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261207-039",
+      "date": "07/12/2026 20:29:45",
+      "dateIso": "2026-12-07T19:29:45.798Z",
+      "couleur": "Noir",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 100,
+      "liquide": 53,
+      "poudre": 122,
+      "colorant": 1.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261207-038",
+      "date": "07/12/2026 20:10:40",
+      "dateIso": "2026-12-07T19:10:40.601Z",
+      "couleur": "Terracotta",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 217,
+      "liquide": 114,
+      "poudre": 265,
+      "colorant": 3.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Couvercle)",
+          "quantite": 1
+        },
+        {
+          "reference": "Ballon Rugby",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261207-037",
+      "date": "07/12/2026 19:51:47",
+      "dateIso": "2026-12-07T18:51:47.155Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 384,
+      "liquide": 201,
+      "poudre": 471,
+      "colorant": 10.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261207-036",
+      "date": "07/12/2026 18:39:37",
+      "dateIso": "2026-12-07T17:39:37.836Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 384,
+      "liquide": 201,
+      "poudre": 471,
+      "colorant": 10.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261206-035",
+      "date": "06/12/2026 17:11:17",
+      "dateIso": "2026-12-06T16:11:17.782Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 3,
+      "volume": 484,
+      "liquide": 253,
+      "poudre": 594,
+      "colorant": 13.6,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Ballon Rugby",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261206-034",
+      "date": "06/12/2026 16:45:07",
+      "dateIso": "2026-12-06T15:45:07.854Z",
+      "couleur": "Noir",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 100,
+      "liquide": 53,
+      "poudre": 122,
+      "colorant": 1.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261206-033",
+      "date": "06/12/2026 16:37:14",
+      "dateIso": "2026-12-06T15:37:14.454Z",
+      "couleur": "Terracotta",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 117,
+      "liquide": 62,
+      "poudre": 142,
+      "colorant": 2,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Couvercle)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261206-032",
+      "date": "06/12/2026 15:27:30",
+      "dateIso": "2026-12-06T14:27:30.252Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 12,
+      "volume": 1116,
+      "liquide": 584,
+      "poudre": 1369,
+      "colorant": 31.2,
+      "retardataire": 4.9,
+      "references": [
+        {
+          "reference": "Gnome",
+          "quantite": 1
+        },
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot standard PT (Pot)",
+          "quantite": 5
+        },
+        {
+          "reference": "Pot standard PT (couvercle)",
+          "quantite": 3
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "+ 1 couvercle de petit pot standard en raclant ",
+      "dateCommentaire": "06/12/2026 16:03:09"
+    },
+    {
+      "lot": "LOT-20261206-031",
+      "date": "06/12/2026 15:09:51",
+      "dateIso": "2026-12-06T14:09:51.837Z",
+      "couleur": "",
+      "majoration": 4.5,
+      "colorantPct": 0,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 256,
+      "liquide": 134,
+      "poudre": 314,
+      "colorant": 0,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Gnome",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Avec poudre mica argentée ",
+      "dateCommentaire": "06/12/2026 15:10:27"
+    },
+    {
+      "lot": "LOT-20261201-030",
+      "date": "01/12/2026 10:31:21",
+      "dateIso": "2026-12-01T09:31:21.979Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 7,
+      "volume": 399,
+      "liquide": 209,
+      "poudre": 489,
+      "colorant": 11.2,
+      "retardataire": 1.8,
+      "references": [
+        {
+          "reference": "Pot Standard Jarre PT",
+          "quantite": 3
+        },
+        {
+          "reference": "Ballon Foot (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261130-029",
+      "date": "30/11/2026 21:00:49",
+      "dateIso": "2026-11-30T20:00:49.847Z",
+      "couleur": "Jaune Oxydé",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0.8,
+      "pieces": 11,
+      "volume": 1125,
+      "liquide": 588,
+      "poudre": 1380,
+      "colorant": 19.7,
+      "retardataire": 4.9,
+      "references": [
+        {
+          "reference": "Choixpeau (Couvercle)",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot standard GD",
+          "quantite": 3
+        },
+        {
+          "reference": "Pot standard PT",
+          "quantite": 2
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Quantité : + 2 couvercle petit pot standard ",
+      "dateCommentaire": "30/11/2026 21:34:35"
+    },
+    {
+      "lot": "LOT-20261130-028",
+      "date": "30/11/2026 20:42:46",
+      "dateIso": "2026-11-30T19:42:46.001Z",
+      "couleur": "Terracotta",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 100,
+      "liquide": 53,
+      "poudre": 122,
+      "colorant": 1.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261130-027",
+      "date": "30/11/2026 19:31:29",
+      "dateIso": "2026-11-30T18:31:29.398Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 12,
+      "volume": 1039,
+      "liquide": 543,
+      "poudre": 1275,
+      "colorant": 29.1,
+      "retardataire": 4.6,
+      "references": [
+        {
+          "reference": "Sapriochka Partie 2/4",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka Partie 4/4 (Pointe)",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot Standard Jarre PT",
+          "quantite": 3
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté large : + 1 couvercle de ballon de foot en raclant ",
+      "dateCommentaire": "30/11/2026 20:05:25"
+    },
+    {
+      "lot": "LOT-20261130-026",
+      "date": "30/11/2026 19:07:22",
+      "dateIso": "2026-11-30T18:07:22.591Z",
+      "couleur": "Noir",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 309,
+      "liquide": 162,
+      "poudre": 378,
+      "colorant": 5.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Sapriochka Partie 1/4 (Base)",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka Partie 3/4",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261127-025",
+      "date": "27/11/2026 20:04:48",
+      "dateIso": "2026-11-27T19:04:48.892Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 8,
+      "volume": 732,
+      "liquide": 383,
+      "poudre": 898,
+      "colorant": 20.5,
+      "retardataire": 3.2,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot Standard Jarre PT",
+          "quantite": 3
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261127-024",
+      "date": "27/11/2026 19:35:41",
+      "dateIso": "2026-11-27T18:35:41.252Z",
+      "couleur": "Jaune Oxydé",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 117,
+      "liquide": 62,
+      "poudre": 142,
+      "colorant": 2,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Couvercle)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261127-023",
+      "date": "27/11/2026 18:42:16",
+      "dateIso": "2026-11-27T17:42:16.044Z",
+      "couleur": "Terracotta",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 100,
+      "liquide": 53,
+      "poudre": 122,
+      "colorant": 1.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Choixpeau (Pot)",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261127-022",
+      "date": "27/11/2026 13:56:17",
+      "dateIso": "2026-11-27T12:56:17.297Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 384,
+      "liquide": 201,
+      "poudre": 471,
+      "colorant": 10.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261124-021",
+      "date": "24/11/2026 19:47:28",
+      "dateIso": "2026-11-24T18:47:28.774Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 8,
+      "volume": 732,
+      "liquide": 383,
+      "poudre": 898,
+      "colorant": 20.5,
+      "retardataire": 3.2,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Pot Standard Jarre PT",
+          "quantite": 3
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261123-020",
+      "date": "23/11/2026 21:04:46",
+      "dateIso": "2026-11-23T20:04:46.070Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 384,
+      "liquide": 201,
+      "poudre": 471,
+      "colorant": 10.8,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261123-019",
+      "date": "23/11/2026 18:16:05",
+      "dateIso": "2026-11-23T17:16:05.596Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 8,
+      "volume": 1144,
+      "liquide": 598,
+      "poudre": 1404,
+      "colorant": 32,
+      "retardataire": 5,
+      "references": [
+        {
+          "reference": "Sapriochka Partie 2/4",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka Partie 4/4 (Pointe)",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka",
+          "quantite": 1
+        },
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Quantité très large : + 1 ballon de foot haut et bas ",
+      "dateCommentaire": "23/11/2026 18:57:55"
+    },
+    {
+      "lot": "LOT-20261123-018",
+      "date": "23/11/2026 17:51:54",
+      "dateIso": "2026-11-23T16:51:54.009Z",
+      "couleur": "Vert",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0.8,
+      "pieces": 2,
+      "volume": 340,
+      "liquide": 178,
+      "poudre": 417,
+      "colorant": 6,
+      "retardataire": 1.5,
+      "references": [
+        {
+          "reference": "Sapriochka Partie 1/4 (Base)",
+          "quantite": 1
+        },
+        {
+          "reference": "Sapriochka Partie 3/4",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté large : 87g de rab",
+      "dateCommentaire": "23/11/2026 18:13:14"
+    },
+    {
+      "lot": "LOT-20261114-017",
+      "date": "14/11/2026 16:59:47",
+      "dateIso": "2026-11-14T15:59:47.975Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 180,
+      "liquide": 95,
+      "poudre": 220,
+      "colorant": 3.1,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261114-016",
+      "date": "14/11/2026 15:51:53",
+      "dateIso": "2026-11-14T14:51:53.188Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 180,
+      "liquide": 95,
+      "poudre": 220,
+      "colorant": 3.1,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261114-015",
+      "date": "14/11/2026 15:07:05",
+      "dateIso": "2026-11-14T14:07:05.660Z",
+      "couleur": "Rouge",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 362,
+      "liquide": 190,
+      "poudre": 443,
+      "colorant": 6.3,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Voiture Noël",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Problème de quantité. Attente démoulage \nCorrespond tout juste à la voiture mais sans le toit",
+      "dateCommentaire": "14/11/2026 17:30:55"
+    },
+    {
+      "lot": "LOT-20261114-014",
+      "date": "14/11/2026 14:44:56",
+      "dateIso": "2026-11-14T13:44:56.340Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 180,
+      "liquide": 95,
+      "poudre": 220,
+      "colorant": 3.1,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261113-013",
+      "date": "13/11/2026 22:28:27",
+      "dateIso": "2026-11-13T21:28:27.827Z",
+      "couleur": "Marbré Terracota 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 11,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261113-012",
+      "date": "13/11/2026 22:14:06",
+      "dateIso": "2026-11-13T21:14:06.277Z",
+      "couleur": "Marbré Beige 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 11,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261113-011",
+      "date": "13/11/2026 21:43:49",
+      "dateIso": "2026-11-13T20:43:49.189Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 186,
+      "liquide": 98,
+      "poudre": 227,
+      "colorant": 3.3,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté large : 30g de rab\nRéduction du volume pour prochaine production de 186 à 180ml",
+      "dateCommentaire": "14/11/2026 14:44:06"
+    },
+    {
+      "lot": "LOT-20261113-010",
+      "date": "13/11/2026 20:59:19",
+      "dateIso": "2026-11-13T19:59:19.333Z",
+      "couleur": "Marbré Terracota 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 11,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté parfait avec deuxième moule (reste 5g)",
+      "dateCommentaire": "13/11/2026 21:15:37"
+    },
+    {
+      "lot": "LOT-20261113-009",
+      "date": "13/11/2026 20:31:58",
+      "dateIso": "2026-11-13T19:31:58.165Z",
+      "couleur": "Marbré Beige 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 11,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté : 59g de rab avec premier moule",
+      "dateCommentaire": "13/11/2026 20:48:52"
+    },
+    {
+      "lot": "LOT-20261113-008",
+      "date": "13/11/2026 19:55:46",
+      "dateIso": "2026-11-13T18:55:46.949Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 192,
+      "liquide": 101,
+      "poudre": 235,
+      "colorant": 3.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté très large : 45g de rab\nRéduction du volume pour prochaine production de 192 à 186ml",
+      "dateCommentaire": "13/11/2026 20:20:45"
+    },
+    {
+      "lot": "LOT-20261113-007",
+      "date": "13/11/2026 19:03:16",
+      "dateIso": "2026-11-13T18:03:16.745Z",
+      "couleur": "Marbré Terracota 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 300,
+      "liquide": 157,
+      "poudre": 368,
+      "colorant": 11,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté validée ",
+      "dateCommentaire": "13/11/2026 19:31:03"
+    },
+    {
+      "lot": "LOT-20261113-006",
+      "date": "13/11/2026 18:35:28",
+      "dateIso": "2026-11-13T17:35:28.038Z",
+      "couleur": "Marbré Beige 0,5% & Blanc 1,6%",
+      "majoration": 4.5,
+      "colorantPct": 2.1,
+      "retardatairePct": 0,
+      "pieces": 1,
+      "volume": 316,
+      "liquide": 166,
+      "poudre": 387,
+      "colorant": 11.6,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Brûleur",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté très large : 94g de rab\nRéduction du volume pour prochaine production de 316 à 300ml",
+      "dateCommentaire": "13/11/2026 19:00:13"
+    },
+    {
+      "lot": "LOT-20261113-005",
+      "date": "13/11/2026 18:01:07",
+      "dateIso": "2026-11-13T17:01:07.220Z",
+      "couleur": "Vert 0,8% & Noir 0,2%",
+      "majoration": 4.5,
+      "colorantPct": 1,
+      "retardatairePct": 0,
+      "pieces": 2,
+      "volume": 192,
+      "liquide": 101,
+      "poudre": 235,
+      "colorant": 3.4,
+      "retardataire": 0,
+      "references": [
+        {
+          "reference": "Bouteille",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261113-004",
+      "date": "13/11/2026 17:29:51",
+      "dateIso": "2026-11-13T16:29:51.335Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 3,
+      "volume": 468,
+      "liquide": 245,
+      "poudre": 574,
+      "colorant": 13.1,
+      "retardataire": 2.1,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Traîneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "",
+      "dateCommentaire": ""
+    },
+    {
+      "lot": "LOT-20261113-003",
+      "date": "13/11/2026 10:47:06",
+      "dateIso": "2026-11-13T09:47:06.128Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 5,
+      "volume": 832,
+      "liquide": 435,
+      "poudre": 1021,
+      "colorant": 23.3,
+      "retardataire": 3.7,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Traîneau",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Flocon GD",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté : 1 petit couvercle standard en raclant. \nTraîneau cassé au démoulage au niveau de la pointe avant",
+      "dateCommentaire": "13/11/2026 15:17:49"
+    },
+    {
+      "lot": "LOT-20261112-002",
+      "date": "12/11/2026 18:18:53",
+      "dateIso": "2026-11-12T17:18:53.777Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 6,
+      "volume": 974,
+      "liquide": 509,
+      "poudre": 1195,
+      "colorant": 27.3,
+      "retardataire": 4.3,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Carrousel PT - Couvercle",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Carrousel GD",
+          "quantite": 1
+        },
+        {
+          "reference": "Traîneau",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Qté : 1 petit couvercle standard en raclant légèrement ",
+      "dateCommentaire": "13/11/2026 08:29:25"
+    },
+    {
+      "lot": "LOT-20261111-001",
+      "date": "11/11/2026 17:13:49",
+      "dateIso": "2026-11-11T16:13:49.869Z",
+      "couleur": "Blanc",
+      "majoration": 4.5,
+      "colorantPct": 1.6,
+      "retardatairePct": 0.8,
+      "pieces": 8,
+      "volume": 1079,
+      "liquide": 564,
+      "poudre": 1324,
+      "colorant": 30.2,
+      "retardataire": 4.8,
+      "references": [
+        {
+          "reference": "Chouette",
+          "quantite": 1
+        },
+        {
+          "reference": "Bonhomme De Neige",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Flocon PT",
+          "quantite": 1
+        },
+        {
+          "reference": "Boule Carrousel PT",
+          "quantite": 1
+        }
+      ],
+      "statut": "Produit",
+      "commentaire": "Couvercle Boule carrousel cassée au niveau de l’anneau lors du perçage de ce dernier",
+      "dateCommentaire": "12/11/2026 16:34:38"
+    }
+  ]
+}
